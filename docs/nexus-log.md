@@ -145,4 +145,10 @@ an image into a text-only model can break the session (`/rewind` recovers it).
   Chisco" the dropdown is closed and the card shows 79/100 Severe with the model explanation.
   Vitest 21/21, `tsc` and `next build` clean.
 
+- Fri 18 18:46 — First Vercel deploy failed at `npm install`: vitest 5.1.2 needs `@types/node` ^22 or
+  >=24, but the scaffold pinned `@types/node` ^20 (we had installed vitest locally with
+  `--legacy-peer-deps`, which hid it). Bumped `@types/node` to ^22 in `package.json` and refreshed
+  the lockfile; `npm ci` now installs cleanly with no flags. `tsc`, Vitest 21/21 and `next build`
+  all clean.
+
 <!-- Fri 18 HH:MM — … -->
