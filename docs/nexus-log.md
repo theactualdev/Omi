@@ -172,4 +172,19 @@ an image into a text-only model can break the session (`/rewind` recovers it).
   0.02 s, 429 after 30 requests, and 1 ms timeout → template. Vitest 36/36, `tsc` and `next build`
   clean.
 
+- Fri 18 19:55–20:03 — Second live-site sweep fixes. (1) Coverage: added `COVERAGE_BBOX` (lat
+  6.38–6.70, lng 3.15–3.80) in `src/lib/geo.ts`; `/api/risk`, `/api/geocode` (viewbox + result
+  filter), the report card, OG image and map bounds all use it. Badagry 6.42,2.89 and Epe 6.58,3.98
+  now return 400 "Omi currently covers metropolitan Lagos only…"; UI, README and OG text say
+  metropolitan Lagos. (2) Partial data: `scoreRisk` excludes missing factors from the denominator
+  instead of scoring them zero and sets `partial` / `missing_factors`; card and OG image show a
+  "Partial data" label. 6.65,3.45 (density tile missing) now scores 37 Moderate over known weights
+  (.35+.30+.20) instead of being dragged down. (3) Pidgin: `src/lib/i18n.ts` translates card
+  headings, factor labels, notes and the rain line (`rainContext(days, lang)`). (4) README live URL
+  https://omi-phi-ten.vercel.app/ added and MIT LICENSE added. Verified on the production build in
+  Chrome: partial card 37/100 with badge, Badagry report link shows the coverage message, Pidgin
+  card shows "Why e get dis score" / "Wetin dis mean" / "Before rain start" / "Di next 7 days" and
+  the Pidgin dry-week rain line; OG images 200 for out-of-coverage and partial cards. Vitest 41/41,
+  `tsc` and `next build` clean.
+
 <!-- Fri 18 HH:MM — … -->

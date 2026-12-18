@@ -60,19 +60,30 @@ export function scoreRisk(
   cfg: WeightsConfig = config,
 ): RiskResult {
   const notes: string[] = [];
+  const missing: FactorKey[] = [];
 
   const elev = raw.elevation_m;
   const elevS = elev === null ? 0 : elevationScore(elev, cfg);
-  if (elev === null) notes.push("Elevation was unavailable for this point.");
+  if (elev === null) {
+    missing.push("elevation");
+    notes.push("Elevation was unavailable for this point.");
+  }
 
   const dist = raw.water_dist_m;
   const waterS = dist === null ? 0 : waterScore(Math.min(dist, cfg.water.max_dist_m), cfg);
-  if (dist === null) notes.push("Distance to water is not available outside the precomputed Lagos grid.");
+  if (dist === null) {
+    missing.push("water");
+    notes.push("Distance to water is unavailable for this point.");
+  }
 
   const bld = raw.buildings_300m;
   const densS = bld === null || bld < 0 ? 0 : densityScore(bld, cfg);
-  if (bld === null || bld < 0) notes.push("Building density is unavailable here.");
-  else if (bld === 0) notes.push("No mapped buildings within 300 m — OSM building coverage is patchy in some areas, so this may mean unmapped, not open land.");
+  if (bld === null || bld < 0) {
+    missing.push("density");
+    notes.push("Building density is unavailable here.");
+  } else if (bld === 0) {
+    notes.push("No mapped buildings within 300 m — OSM building coverage is patchy in some areas, so this may mean unmapped, not open land.");
+  }
 
   const hotS = hotspotScore(raw.hotspot, cfg);
 
@@ -129,7 +140,14 @@ export function scoreRisk(
   ];
 
   const total = factors.reduce((s, f) => s + f.contribution, 0);
-  const score = Math.round(clamp(total));
+  // Missing factors are excluded from the denominator instead of counting as zero,
+  // so partial data does not silently push the score down.
+  const knownWeight = factors.filter((f) => !missing.includes(f.key)).reduce((s, f) => s + f.weight, 0);
+  const score = knownWeight > 0 ? Math.round(clamp(total / knownWeight)) : 0;
+  const partial = missing.length > 0;
+  if (partial) {
+    notes.push("Partial data: the score is rescaled over the factors that are known.");
+  }
 
   return {
     lat,
@@ -139,6 +157,8 @@ export function scoreRisk(
     factors,
     hotspot: raw.hotspot,
     notes,
+    partial,
+    missing_factors: missing,
   };
 }
 

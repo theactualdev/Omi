@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { LAGOS_BBOX } from "@/lib/geo";
+import { COVERAGE_BBOX, inCoverage } from "@/lib/geo";
 
 const UA = "OmiFloodRisk/0.1 (Lagos flood-susceptibility buildathon project)";
-const VIEWBOX = `${LAGOS_BBOX.lngMin},${LAGOS_BBOX.latMax},${LAGOS_BBOX.lngMax},${LAGOS_BBOX.latMin}`;
+const VIEWBOX = `${COVERAGE_BBOX.lngMin},${COVERAGE_BBOX.latMax},${COVERAGE_BBOX.lngMax},${COVERAGE_BBOX.latMin}`;
 
 type CacheEntry = { at: number; results: GeocodeResult[] };
 export interface GeocodeResult {
@@ -44,12 +44,15 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: `Geocoder returned ${res.status}` }, { status: 502 });
     }
     const raw = (await res.json()) as { lat: string; lon: string; display_name: string; type?: string }[];
-    const results: GeocodeResult[] = raw.map((r) => ({
-      lat: Number(r.lat),
-      lng: Number(r.lon),
-      displayName: r.display_name,
-      type: r.type,
-    }));
+    const results: GeocodeResult[] = raw
+      .map((r) => ({
+        lat: Number(r.lat),
+        lng: Number(r.lon),
+        displayName: r.display_name,
+        type: r.type,
+      }))
+      // Nominatim can still return edge results; only keep places inside the covered grid.
+      .filter((r) => inCoverage(r.lat, r.lng));
     if (cache.size > 500) cache.clear();
     cache.set(key, { at: Date.now(), results });
     return NextResponse.json({ results });

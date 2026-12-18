@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: "Omi — Lagos flood susceptibility",
   description:
-    "Type a Lagos address or drop a pin: get a transparent 0–100 flood-susceptibility score from elevation, distance to water, built-up density and known hotspots, explained in English or Pidgin.",
+    "Type a metropolitan Lagos address or drop a pin: get a transparent 0–100 flood-susceptibility score from elevation, distance to water, built-up density and known hotspots, explained in English or Pidgin.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

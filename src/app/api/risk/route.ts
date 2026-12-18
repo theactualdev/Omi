@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { clientKey, ExplanationCache, RateLimiter } from "@/lib/cache";
 import { evaluateRisk, fetchForecast, rainContext } from "@/lib/evaluate";
 import { generateExplanation, type Lang } from "@/lib/explain";
-import { inLagos } from "@/lib/geo";
+import { COVERAGE_ERROR, inCoverage } from "@/lib/geo";
 import { parseLatLng } from "@/lib/params";
 import { onWaterMessage, waterAt } from "@/lib/water";
 
@@ -29,8 +29,8 @@ export async function GET(request: Request) {
     );
   }
 
-  if (!inLagos(lat, lng)) {
-    return NextResponse.json({ error: "Omi only covers Lagos State. Drop the pin inside Lagos." }, { status: 400 });
+  if (!inCoverage(lat, lng)) {
+    return NextResponse.json({ error: COVERAGE_ERROR }, { status: 400 });
   }
 
   const water = waterAt(lat, lng);
@@ -49,7 +49,7 @@ export async function GET(request: Request) {
     risk,
     explanation,
     explanationCached: Boolean(cached),
-    rain: rainContext(forecast),
+    rain: rainContext(forecast, lang),
     place,
   });
 }

@@ -137,7 +137,7 @@ export default function HomeClient() {
       <header className="mb-4 flex flex-wrap items-end justify-between gap-2">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-teal-900">
-            Omi <span className="text-base font-normal text-zinc-500">— Lagos flood susceptibility</span>
+            Omi <span className="text-base font-normal text-zinc-500">— metropolitan Lagos flood susceptibility</span>
           </h1>
           <p className="text-sm text-zinc-600">Type an address or drop a pin. See how exposed this place is, and why.</p>
         </div>
@@ -161,7 +161,7 @@ export default function HomeClient() {
         <div className="relative">
           <div className="relative z-20">
             <label htmlFor="search" className="sr-only">
-              Search a Lagos address
+              Search a metropolitan Lagos address
             </label>
             <input
               id="search"
@@ -173,7 +173,7 @@ export default function HomeClient() {
               }}
               onFocus={() => suggestions.length > 0 && setShowSuggestions(true)}
               onBlur={() => setTimeout(() => setShowSuggestions(false), 150)}
-              placeholder="Search a Lagos address or area (e.g. Admiralty Way, Lekki)"
+              placeholder="Search a metropolitan Lagos address or area (e.g. Admiralty Way, Lekki)"
               autoComplete="off"
               className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 text-[15px] text-zinc-900 shadow-sm outline-none placeholder:text-zinc-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
             />
@@ -195,7 +195,7 @@ export default function HomeClient() {
                   </li>
                 ))}
                 {!searching && suggestions.length === 0 ? (
-                  <li className="px-3 py-2 text-sm text-zinc-500">No match in Lagos. Try a nearby landmark or drop a pin.</li>
+                  <li className="px-3 py-2 text-sm text-zinc-500">No match in metropolitan Lagos. Try a nearby landmark or drop a pin.</li>
                 ) : null}
               </ul>
             ) : null}
@@ -214,7 +214,7 @@ export default function HomeClient() {
             <div className="flex h-full min-h-[260px] flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 p-6 text-center">
               <p className="text-lg font-medium text-zinc-700">Where do you want to check?</p>
               <p className="mt-1 max-w-sm text-sm text-zinc-500">
-                Search for a street, estate or landmark anywhere in Lagos, or click the map to drop a pin. You get a
+                Search for a street, estate or landmark in metropolitan Lagos, or click the map to drop a pin. You get a
                 0–100 score, the four things behind it, and what to do before the rains.
               </p>
             </div>

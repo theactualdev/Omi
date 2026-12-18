@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { evaluateRisk } from "@/lib/evaluate";
-import { inLagos } from "@/lib/geo";
+import { inCoverage } from "@/lib/geo";
 import { waterAt } from "@/lib/water";
 import type { RiskResult } from "@/lib/types";
 
@@ -62,7 +62,7 @@ export default async function Image({ params }: { params: Promise<{ coords: stri
   const lat = Number(latStr);
   const lng = Number(lngStr);
 
-  if (!Number.isFinite(lat) || !Number.isFinite(lng) || !inLagos(lat, lng) || waterAt(lat, lng)) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || !inCoverage(lat, lng) || waterAt(lat, lng)) {
     return new ImageResponse(
       (
         <Shell>
@@ -70,7 +70,7 @@ export default async function Image({ params }: { params: Promise<{ coords: stri
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             <Text style={{ fontSize: 56, fontWeight: 700, color: "#134e4a" }}>Flood susceptibility report card</Text>
             <Text style={{ fontSize: 30, color: "#52525b" }}>
-              {inLagos(lat, lng) ? "This pin is on water. Pick a point on land." : "Omi covers Lagos State only."}
+              {inCoverage(lat, lng) ? "This pin is on water. Pick a point on land." : "Omi currently covers metropolitan Lagos only."}
             </Text>
           </div>
           <Text style={{ fontSize: 24, color: "#71717a" }}>Rule-based score · explained by an open-weight model</Text>
@@ -117,6 +117,20 @@ export default async function Image({ params }: { params: Promise<{ coords: stri
               >
                 {`${risk.band} risk`}
               </Text>
+              {risk.partial ? (
+                <Text
+                  style={{
+                    fontSize: 26,
+                    fontWeight: 600,
+                    color: "#78350f",
+                    background: "#fef3c7",
+                    borderRadius: 999,
+                    padding: "8px 22px",
+                  }}
+                >
+                  Partial data
+                </Text>
+              ) : null}
             </div>
             {risk.hotspot ? (
               <Text style={{ fontSize: 26, color: "#3f3f46", lineHeight: 1.3 }}>

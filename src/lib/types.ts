@@ -31,6 +31,9 @@ export interface RiskResult {
   factors: FactorResult[];
   hotspot: HotspotMatch | null;
   notes: string[];
+  /** True when one or more factors were unavailable; the score is rescaled over the known factors. */
+  partial: boolean;
+  missing_factors: FactorKey[];
 }
 
 export interface Explanation {

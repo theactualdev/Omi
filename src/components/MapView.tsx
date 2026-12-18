@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { Map as MlMap, Marker, NavigationControl, setWorkerUrl } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { LAGOS_BBOX } from "@/lib/geo";
+import { COVERAGE_BBOX } from "@/lib/geo";
 
 const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
 
@@ -38,8 +38,8 @@ export default function MapView({ lat, lng, onPin }: Props) {
       minZoom: 8,
       maxZoom: 17,
       maxBounds: [
-        [LAGOS_BBOX.lngMin - 0.05, LAGOS_BBOX.latMin - 0.05],
-        [LAGOS_BBOX.lngMax + 0.05, LAGOS_BBOX.latMax + 0.05],
+        [COVERAGE_BBOX.lngMin, COVERAGE_BBOX.latMin],
+        [COVERAGE_BBOX.lngMax, COVERAGE_BBOX.latMax],
       ],
       attributionControl: { compact: true },
     });

@@ -5,7 +5,7 @@ explanation of why, and what to do before rainy season. In English or Nigerian P
 
 Built for the Fireworks Ultra-fast Buildathon (Indie track, open-only models), December 2026.
 
-**Live URL:** _to be added on deploy_ · **Video:** _to be added_
+**Live URL:** https://omi-phi-ten.vercel.app/ · **Video:** _to be added_
 
 ## The problem
 
@@ -41,7 +41,8 @@ It is a **susceptibility screen**, not a flood forecast and not a survey of a pr
    instead and the UI says so. Model-written explanations are cached in memory per rounded location
    (~110 m) + language, keyed to the score, so repeat requests don't call the model again; template
    fallbacks are never cached. `/api/risk` is rate-limited per client IP (30 requests/minute default,
-   `RISK_RATE_LIMIT`).
+   `RISK_RATE_LIMIT`). In Pidgin mode the rain one-liner, card headings and factor labels are
+   translated as well as the model-written explanation and actions.
 4. **On-water pins.** Pins inside mapped water polygons (Lagos Lagoon, creeks, ponds) are detected
    and rejected with a message asking for a point on land, instead of being scored as if they were
    dry land.
@@ -72,7 +73,13 @@ It is a **susceptibility screen**, not a flood forecast and not a survey of a pr
 
 - **Not a forecast.** The score describes how exposed a location is by terrain, water, built-up
   surroundings and official warnings. It does not predict whether a flood will happen.
-- **Lagos only.** Pins outside Lagos are rejected.
+- **Metropolitan Lagos only.** The precomputed grid covers lat 6.38–6.70, lng 3.15–3.80. Pins and
+  search results outside that box (e.g. Badagry, Epe) are rejected with "Omi currently covers
+  metropolitan Lagos only", and the map is clamped to the same box. The rest of Lagos State is not
+  scored yet.
+- **Partial data.** Where a factor is missing (currently only building density, for cells whose
+  Overpass tile failed to download), the score is rescaled over the factors that are known rather
+  than counting the missing factor as zero, and the card is labelled "Partial data".
 - **~1 km grid cells.** Water distance and building counts come from the cell centre nearest the
   pin, so they are neighbourhood-level, not doorstep-level.
 - **Distance to water** is straight-line to the nearest mapped water vertex, capped at 2 km
@@ -188,3 +195,9 @@ src/app/r/[coords]/opengraph-image.tsx  generated OG image (score + band)
 src/app/api/geocode/route.ts Nominatim proxy (server-side, cached)
 src/app/api/risk/route.ts  score + cached explanation + rain JSON, rate-limited
 ```
+
+## License
+
+MIT — see [LICENSE](LICENSE). Third-party data keeps its own terms: OpenStreetMap data is
+© OpenStreetMap contributors under ODbL; Open-Meteo, Nominatim and OpenFreeMap have their own
+usage policies, credited in the UI.

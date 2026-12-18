@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { config, scoreRisk, waterScore, type RawFactors } from "./scoring";
 import { hotspots, matchHotspot } from "./hotspots";
-import { inLagos } from "./geo";
+import { inCoverage, inLagos } from "./geo";
+import { uiText } from "./i18n";
 import { templateExplanation } from "./explain";
 import { rainContext } from "./evaluate";
 import type { HotspotMatch } from "./types";
@@ -134,12 +135,25 @@ describe("scoreRisk fixtures", () => {
     expect(a).toEqual(b);
   });
 
-  it("contribution sum equals the final score (within rounding)", () => {
-    for (const f of fixtures) {
+  it("contribution sum equals the final score for complete data (within rounding)", () => {
+    for (const f of fixtures.filter((x) => x.raw.elevation_m !== null && x.raw.water_dist_m !== null && x.raw.buildings_300m !== null)) {
       const r = scoreRisk(f.lat, f.lng, f.raw);
       const sum = r.factors.reduce((s, x) => s + x.contribution, 0);
       expect(Math.round(sum), f.name).toBe(r.score);
+      expect(r.partial, f.name).toBe(false);
     }
+  });
+
+  it("rescales over known factors when density is unknown (partial data)", () => {
+    const full = scoreRisk(6.4478, 3.4723, { elevation_m: 5, water_dist_m: 625, buildings_300m: 403, hotspot: null });
+    const partial = scoreRisk(6.4478, 3.4723, { elevation_m: 5, water_dist_m: 625, buildings_300m: -1, hotspot: null });
+    expect(full.partial).toBe(false);
+    expect(partial.partial).toBe(true);
+    expect(partial.missing_factors).toEqual(["density"]);
+    // Known weights are elevation .35 + water .30 + hotspot .20 = .85 (density .15 excluded):
+    // (88.2*.35 + 47.3*.30 + 0*.20) / .85 = 53.0 -> 53, not 45 as if density scored zero.
+    expect(partial.score).toBe(53);
+    expect(partial.notes.join(" ")).toMatch(/Partial data/);
   });
 
   it("clamps extreme values instead of exceeding 0-100", () => {
@@ -157,6 +171,19 @@ describe("scoreRisk fixtures", () => {
     const r = scoreRisk(6.7, 2.75, fixtures[9].raw);
     expect(r.notes.join(" ")).toMatch(/Distance to water/);
     expect(r.notes.join(" ")).toMatch(/Building density/);
+  });
+});
+
+describe("coverage area (metropolitan Lagos)", () => {
+  it("accepts the demo points", () => {
+    expect(inCoverage(6.4478, 3.4723)).toBe(true);
+    expect(inCoverage(6.5833, 3.35)).toBe(true);
+    expect(inCoverage(6.45, 3.333)).toBe(true);
+  });
+
+  it("rejects Badagry and Epe (outside the grid)", () => {
+    expect(inCoverage(6.42, 2.89)).toBe(false);
+    expect(inCoverage(6.58, 3.98)).toBe(false);
   });
 });
 
@@ -201,6 +228,17 @@ describe("template explanation", () => {
   });
 });
 
+describe("Pidgin UI text", () => {
+  it("translates section headings and factor labels", () => {
+    const t = uiText("pcm");
+    expect(t.whyThisScore).toMatch(/Why e get dis score/);
+    expect(t.beforeTheRains).toMatch(/Before rain start/);
+    expect(t.next7Days).toMatch(/next 7 days/);
+    expect(t.factorLabel.elevation).toMatch(/ground/);
+    expect(t.partialData).not.toBe(uiText("en").partialData);
+  });
+});
+
 describe("rainContext", () => {
   it("gives a dry-week sentence under 1 mm", () => {
     const r = rainContext([
@@ -209,6 +247,27 @@ describe("rainContext", () => {
     ]);
     expect(r?.line).toMatch(/dry/i);
     expect(r?.line).toMatch(/Around this area/);
+  });
+
+  it("gives the Pidgin rain line when lang is pcm", () => {
+    const dry = rainContext(
+      [
+        { date: "2026-12-18", precipMm: 0, prob: 5 },
+        { date: "2026-12-19", precipMm: 0.2, prob: 10 },
+      ],
+      "pcm",
+    );
+    expect(dry?.line).toMatch(/For dis area around/);
+    expect(dry?.line).toMatch(/dry/);
+    const wet = rainContext(
+      [
+        { date: "2026-12-18", precipMm: 2, prob: 40 },
+        { date: "2026-12-20", precipMm: 18.5, prob: 85 },
+      ],
+      "pcm",
+    );
+    expect(wet?.line).toMatch(/rain dey forecast/);
+    expect(wet?.line).toMatch(/plenti pass be Sun/);
   });
 
   it("names the wettest day when rain is forecast", () => {

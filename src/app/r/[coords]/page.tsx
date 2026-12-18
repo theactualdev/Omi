@@ -4,7 +4,7 @@ import { Suspense, cache } from "react";
 import RiskCard from "@/components/RiskCard";
 import { evaluateRisk, fetchForecast, rainContext } from "@/lib/evaluate";
 import { generateExplanation, type Lang } from "@/lib/explain";
-import { inLagos } from "@/lib/geo";
+import { COVERAGE_ERROR, inCoverage } from "@/lib/geo";
 import { onWaterMessage, waterAt } from "@/lib/water";
 
 type Props = {
@@ -16,7 +16,7 @@ function parseCoords(coords: string): { lat: number; lng: number } | null {
   const [latStr, lngStr] = decodeURIComponent(coords).split(",");
   const lat = Number(latStr);
   const lng = Number(lngStr);
-  if (!Number.isFinite(lat) || !Number.isFinite(lng) || !inLagos(lat, lng)) return null;
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || !inCoverage(lat, lng)) return null;
   return { lat, lng };
 }
 
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const risk = await getRisk(point.lat, point.lng);
   const title = `${risk.score}/100 ${risk.band} flood risk — Omi report card`;
   const description =
-    `Flood susceptibility at ${point.lat.toFixed(4)}, ${point.lng.toFixed(4)} in Lagos: ${risk.band} (${risk.score}/100). ` +
+    `Flood susceptibility at ${point.lat.toFixed(4)}, ${point.lng.toFixed(4)} in metropolitan Lagos: ${risk.band} (${risk.score}/100)${risk.partial ? ", partial data" : ""}. ` +
     (risk.hotspot ? `Inside known hotspot ${risk.hotspot.name}. ` : "") +
     "See the factors behind the score and what to do before the rains.";
   const ogImage = `/r/${point.lat.toFixed(5)},${point.lng.toFixed(5)}/opengraph-image`;
@@ -88,7 +88,7 @@ async function Report({ params, searchParams }: Props) {
       <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10 sm:px-6">
         <h1 className="text-2xl font-bold text-teal-900">Omi report card</h1>
         <p className="mt-3 text-zinc-700">
-          That link does not point to a place inside Lagos. Omi only covers Lagos State.
+          That link does not point to a place inside metropolitan Lagos. {COVERAGE_ERROR}
         </p>
         <Link href="/" className="mt-5 inline-block rounded-lg bg-teal-800 px-4 py-2 text-sm font-medium text-white">
           Check a Lagos address
@@ -112,7 +112,7 @@ async function Report({ params, searchParams }: Props) {
 
   const [risk, forecast] = await Promise.all([getRisk(point.lat, point.lng), fetchForecast(point.lat, point.lng)]);
   const explanation = await generateExplanation(risk, lang);
-  const rain = rainContext(forecast);
+  const rain = rainContext(forecast, lang);
   const place = sp.place?.slice(0, 200);
 
   return (

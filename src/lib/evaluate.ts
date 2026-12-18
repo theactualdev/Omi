@@ -49,7 +49,7 @@ export async function fetchForecast(lat: number, lng: number): Promise<ForecastD
 const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 /** Deterministic one-liner from the 7-day forecast. Area-level, not street-level. */
-export function rainContext(days: ForecastDay[] | null): RainContext | null {
+export function rainContext(days: ForecastDay[] | null, lang: "en" | "pcm" = "en"): RainContext | null {
   if (!days || days.length === 0) return null;
   const totalMm = Math.round(days.reduce((s, d) => s + d.precipMm, 0) * 10) / 10;
   let wettest = days[0];
@@ -61,13 +61,24 @@ export function rainContext(days: ForecastDay[] | null): RainContext | null {
   let line: string;
   if (totalMm < 1) {
     line =
-      `Around this area, the next 7 days look dry (under 1 mm forecast). ` +
-      `It is dry season in December, but low ground still floods when the rains return in June.`;
+      lang === "pcm"
+        ? `For dis area around, di next 7 days dry (rain under 1 mm forecast). ` +
+          `Na dry season for December, but low ground still dey flood when rain come back for June.`
+        : `Around this area, the next 7 days look dry (under 1 mm forecast). ` +
+          `It is dry season in December, but low ground still floods when the rains return in June.`;
   } else {
-    const dayPart = wettestDay
-      ? ` The wettest day looks like ${wettestDay} (${wettestMm} mm${wettestProb !== null ? `, ${wettestProb}% chance` : ""}).`
-      : "";
-    line = `Around this area, about ${totalMm} mm of rain is forecast over the next 7 days.${dayPart}`;
+    const dayPart =
+      lang === "pcm"
+        ? wettestDay
+          ? ` Di day wey rain go plenti pass be ${wettestDay} (${wettestMm} mm${wettestProb !== null ? `, ${wettestProb}% chance` : ""}).`
+          : ""
+        : wettestDay
+          ? ` The wettest day looks like ${wettestDay} (${wettestMm} mm${wettestProb !== null ? `, ${wettestProb}% chance` : ""}).`
+          : "";
+    line =
+      lang === "pcm"
+        ? `For dis area around, about ${totalMm} mm rain dey forecast for di next 7 days.${dayPart}`
+        : `Around this area, about ${totalMm} mm of rain is forecast over the next 7 days.${dayPart}`;
   }
   return { totalMm, wettestDay, wettestMm, wettestProb, line };
 }
