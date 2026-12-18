@@ -199,4 +199,12 @@ an image into a text-only model can break the session (`/rewind` recovers it).
   Ejigbo 22 Low, Ikeja GRA 13 Low, Lekki Phase 1 84 Severe, Makoko 85 Severe on the production
   build. Vitest 57/57, `tsc` and `next build` clean.
 
+- Sat 19 00:50 — Olayinka's map-check corrections applied to `data/hotspots.json` (geocode "good", note
+  "placed by hand, 19 Dec"): Isheri Olofin 6.57547, 3.28274; Isashi (Iba) 6.48536, 3.17313; Ajiran
+  6.45289, 3.52000; Monastery Road, Sangotedo 6.45357, 3.62749. Ajegunle (Ikorodu Road, Kosofe) left
+  as is. Vitest 57/57 including calibration, `tsc` clean. Only band change is at the old (wrong)
+  Monastery Road point 6.44744, 3.64339, which loses the hotspot: 80 Severe → 65 High; the corrected
+  point goes 59 High → 74 High. At the corrected points: Ajiran 94 Severe (now flagged Ajiran, was
+  Agungi), Isashi 73 High (was 58 High), Isheri Olofin 25 Low unchanged. No calibration place changed.
+
 <!-- Fri 18 HH:MM — … -->

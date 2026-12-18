@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "status": "DRAFT — coordinates not yet checked by a person. 18 Dec: 5 more placed via Nominatim (needs map check), 3 candidate matches rejected by hand and returned to unplaced. Review before the scoring engine uses it.",
+    "status": "DRAFT — not every coordinate has been checked by a person. 18 Dec: 5 more placed via Nominatim (needs map check), 3 candidate matches rejected by hand and returned to unplaced. 19 Dec: Olayinka's map check placed Isheri Olofin, Ajiran, Monastery Road (Sangotedo) and Isashi (Iba) by hand.",
     "compiled": "2026-12-17",
     "what_this_is": "Places in Lagos State that government officials or press reports have named as flood-prone or flooded, 2022–2026. It is not an official LASEMA or NIHSA dataset: neither agency publishes a place-level list that could be found. Most 'authority' entries are statements by the Lagos Commissioner for the Environment as reported by news outlets.",
     "fields": {
@@ -152,8 +152,8 @@
     },
     {
       "name": "Isheri Olofin (downstream settlements)",
-      "lat": 6.5768541,
-      "lng": 3.280571,
+      "lat": 6.57547,
+      "lng": 3.28274,
       "radius_m": 700,
       "precision": "community",
       "status": "prone",
@@ -162,13 +162,13 @@
         "S3",
         "S5"
       ],
-      "geocode": "low",
-      "note": "Matched a health centre. The statement says settlements downstream of Isheri Olofin, which this point may not cover."
+      "geocode": "good",
+      "note": "placed by hand, 19 Dec"
     },
     {
       "name": "Ajiran",
-      "lat": 6.4423035,
-      "lng": 3.5160118,
+      "lat": 6.45289,
+      "lng": 3.52,
       "radius_m": 700,
       "precision": "community",
       "status": "flooded",
@@ -177,8 +177,8 @@
         "S3",
         "S6"
       ],
-      "geocode": "medium",
-      "note": "Matched Agungi–Ajiran Road."
+      "geocode": "good",
+      "note": "placed by hand, 19 Dec"
     },
     {
       "name": "Agungi",
@@ -236,8 +236,8 @@
     },
     {
       "name": "Monastery Road, Sangotedo",
-      "lat": 6.4474417,
-      "lng": 3.6433899,
+      "lat": 6.45357,
+      "lng": 3.62749,
       "radius_m": 400,
       "precision": "road",
       "status": "flooded",
@@ -245,8 +245,8 @@
       "sources": [
         "S3"
       ],
-      "geocode": "medium",
-      "note": "Matched the monastery, not the road line."
+      "geocode": "good",
+      "note": "placed by hand, 19 Dec"
     },
     {
       "name": "Iwerekun",
@@ -475,8 +475,8 @@
     },
     {
       "name": "Isashi (Iba)",
-      "lat": 6.5,
-      "lng": 3.166667,
+      "lat": 6.48536,
+      "lng": 3.17313,
       "radius_m": 700,
       "precision": "community",
       "status": "flooded",
@@ -484,8 +484,8 @@
       "sources": [
         "S6"
       ],
-      "geocode": "low",
-      "note": "Coordinates look rounded (a gazetteer point). Check by hand."
+      "geocode": "good",
+      "note": "placed by hand, 19 Dec"
     },
     {
       "name": "Okokomaiko",
