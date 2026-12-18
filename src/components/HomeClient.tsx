@@ -31,6 +31,7 @@ export default function HomeClient() {
   const abortRef = useRef<AbortController | null>(null);
   const searchAbortRef = useRef<AbortController | null>(null);
   const justPickedRef = useRef(false);
+  const resultRef = useRef<HTMLDivElement | null>(null);
 
   const loadRisk = useCallback(async (lat: number, lng: number, language: "en" | "pcm", placeName: string | null) => {
     abortRef.current?.abort();
@@ -45,6 +46,10 @@ export default function HomeClient() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.error ?? `Request failed (${res.status})`);
       setData(json as RiskResponse);
+      // On narrow screens the result sits below the map; bring it into view.
+      if (window.matchMedia("(max-width: 767px)").matches) {
+        requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+      }
     } catch (err) {
       if ((err as Error).name === "AbortError") return;
       setError((err as Error).message || "Something went wrong. Try again.");
@@ -196,7 +201,7 @@ export default function HomeClient() {
             ) : null}
           </div>
 
-          <div className="mt-2 h-[52vh] min-h-[320px] overflow-hidden rounded-2xl border border-zinc-200 shadow-sm md:h-[calc(100vh-14rem)]">
+          <div className="mt-2 h-[42vh] max-h-[340px] min-h-[240px] overflow-hidden rounded-2xl border border-zinc-200 shadow-sm md:h-[calc(100vh-14rem)] md:max-h-none md:min-h-[420px]">
             <MapView lat={pin?.lat ?? null} lng={pin?.lng ?? null} onPin={(lat, lng) => handlePin(lat, lng, null)} />
           </div>
           <p className="mt-1.5 text-[11px] text-zinc-500">
@@ -204,7 +209,7 @@ export default function HomeClient() {
           </p>
         </div>
 
-        <div className="min-w-0">
+        <div className="min-w-0 scroll-mt-3" ref={resultRef}>
           {!pin ? (
             <div className="flex h-full min-h-[260px] flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 p-6 text-center">
               <p className="text-lg font-medium text-zinc-700">Where do you want to check?</p>

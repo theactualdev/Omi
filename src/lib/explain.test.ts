@@ -14,6 +14,7 @@ afterEach(() => {
   vi.restoreAllMocks();
   delete process.env.FIREWORKS_API_KEY;
   delete process.env.FIREWORKS_MODEL;
+  delete process.env.EXPLAIN_TIMEOUT_MS;
 });
 
 describe("AI explanation layer", () => {
@@ -45,6 +46,28 @@ describe("AI explanation layer", () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response(body, { status: 200 })));
     const e = await generateExplanation(risk, "en");
     expect(e.source).toBe("template");
+  });
+
+  it("falls back to the template when the model call hangs past the hard timeout", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    process.env.FIREWORKS_API_KEY = "test-key";
+    process.env.EXPLAIN_TIMEOUT_MS = "40";
+    // A fetch that never resolves on its own, only rejects when the abort signal fires.
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        (_url: string, init?: { signal?: AbortSignal }) =>
+          new Promise((_resolve, reject) => {
+            init?.signal?.addEventListener("abort", () => reject(new DOMException("Aborted", "AbortError")));
+          }),
+      ),
+    );
+    const started = Date.now();
+    const e = await generateExplanation(risk, "en");
+    const elapsed = Date.now() - started;
+    expect(e.source).toBe("template");
+    expect(e.actions).toHaveLength(3);
+    expect(elapsed).toBeLessThan(2000);
   });
 
   it("uses the model output when Fireworks returns valid JSON", async () => {

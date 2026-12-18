@@ -5,15 +5,38 @@ export type Lang = "en" | "pcm";
 const FIREWORKS_URL = "https://api.fireworks.ai/inference/v1/chat/completions";
 const DEFAULT_MODEL = "accounts/fireworks/models/deepseek-v4p1-flash-1214";
 
+/** Hard deadline for the model call (ms). Overridable with EXPLAIN_TIMEOUT_MS. */
+export function explainTimeoutMs(): number {
+  const v = Number(process.env.EXPLAIN_TIMEOUT_MS);
+  return Number.isFinite(v) && v > 0 ? v : 10_000;
+}
+
 /**
  * The AI layer. It only EXPLAINS a score that was already computed by scoreRisk().
  * The prompt gives the model the fixed score and forbids it from inventing or changing numbers.
+ * Always resolves within the hard timeout: on timeout, error or bad output it falls back to the template.
  */
 export async function generateExplanation(risk: RiskResult, lang: Lang): Promise<Explanation> {
   const key = process.env.FIREWORKS_API_KEY;
   if (!key) return templateExplanation(risk, lang);
 
   const model = process.env.FIREWORKS_MODEL || DEFAULT_MODEL;
+  const timeoutMs = explainTimeoutMs();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const deadline = new Promise<Explanation>((resolve) => {
+    timer = setTimeout(() => {
+      console.error(`Fireworks explanation timed out after ${timeoutMs} ms; using template.`);
+      resolve(templateExplanation(risk, lang, model));
+    }, timeoutMs);
+  });
+  try {
+    return await Promise.race([callModel(risk, lang, key, model, timeoutMs), deadline]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+async function callModel(risk: RiskResult, lang: Lang, key: string, model: string, timeoutMs: number): Promise<Explanation> {
   const factorLines = risk.factors
     .map((f) => `- ${f.label}: ${f.detail} (factor score ${f.score}/100, weight ${f.weight}, contributed ${f.contribution} points)`)
     .join("\n");
@@ -55,7 +78,7 @@ export async function generateExplanation(risk: RiskResult, lang: Lang): Promise
         max_tokens: 700,
         response_format: { type: "json_object" },
       }),
-      signal: AbortSignal.timeout(20000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
     if (!res.ok) {
       console.error(`Fireworks error ${res.status}: ${(await res.text()).slice(0, 300)}`);

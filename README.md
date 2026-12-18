@@ -36,10 +36,18 @@ It is a **susceptibility screen**, not a flood forecast and not a survey of a pr
 3. **Explain it — AI layer.** Given the fixed factors and score, an open-weight model served by the
    Fireworks inference API writes a 3-sentence explanation and 3 preparedness actions, in English or
    Pidgin. **The model explains the score; it never sets it.** The prompt hands it the computed
-   numbers and forbids recalculating them. If the model call fails (or no key is configured), a
-   deterministic template is used instead and the UI says so.
-4. **Rain context.** A deterministic one-liner from Open-Meteo's 7-day forecast for the area.
-5. **Share.** Every result has a report card at `/r/<lat>,<lng>` (e.g. `/r/6.44780,3.47230`).
+   numbers and forbids recalculating them. If the model call fails, returns unusable JSON, or
+   exceeds the hard timeout (10 s default, `EXPLAIN_TIMEOUT_MS`), a deterministic template is used
+   instead and the UI says so. Model-written explanations are cached in memory per rounded location
+   (~110 m) + language, keyed to the score, so repeat requests don't call the model again; template
+   fallbacks are never cached. `/api/risk` is rate-limited per client IP (30 requests/minute default,
+   `RISK_RATE_LIMIT`).
+4. **On-water pins.** Pins inside mapped water polygons (Lagos Lagoon, creeks, ponds) are detected
+   and rejected with a message asking for a point on land, instead of being scored as if they were
+   dry land.
+5. **Rain context.** A deterministic one-liner from Open-Meteo's 7-day forecast for the area.
+6. **Share.** Every result has a report card at `/r/<lat>,<lng>` (e.g. `/r/6.44780,3.47230`), with
+   per-card title, description and a generated Open Graph image showing the score and band.
 
 ## Data sources and attribution
 
@@ -47,7 +55,9 @@ It is a **susceptibility screen**, not a flood forecast and not a survey of a pr
   `natural=coastline` and `building` features. Downloaded once in large tiles by
   [`scripts/build-grid.mjs`](scripts/build-grid.mjs) (never queried live per request) and reduced
   locally to a ~1 km grid over central Lagos (lat 6.38–6.70, lng 3.15–3.80; 32 × 65 cells). Cached
-  tiles are in `data/cache/` (gitignored).
+  tiles are in `data/cache/` (gitignored). The same cached tiles are reduced by
+  [`scripts/build-water-polygons.mjs`](scripts/build-water-polygons.mjs) to
+  `data/water-polygons.json` (126 closed `natural=water` polygons), used to detect on-water pins.
 - **Nominatim** (© OpenStreetMap contributors) for search and for the hotspot geocoding, with a
   descriptive User-Agent, at most 1 request/second in the batch script.
 - **Open-Meteo** for elevation and the 7-day forecast (no key).
@@ -88,6 +98,13 @@ It is a **susceptibility screen**, not a flood forecast and not a survey of a pr
   so the copy says "around this area". December is dry season, so the demo's rain line is a dry-week
   sentence.
 - **Elevation is whole metres**, so two low-lying pins can tie on elevation.
+- **On-water detection** covers closed mapped water polygons only (lagoon, creeks, ponds, lakes).
+  Linear streams/drains and the open ocean coastline are not polygons, so a pin just offshore or
+  on a bridge over the lagoon is not flagged as water.
+- **Explanation cache and rate limit are in-memory per server instance.** On Vercel they are not
+  shared across serverless instances and reset on cold start; they reduce repeat model calls and
+  abuse but are not a global quota.
+- **On mobile** the map is capped at 340 px tall and the page scrolls to the result once it loads.
 
 ## Fireworks Nexus usage and AI-assistance disclosure
 
@@ -128,6 +145,9 @@ Environment variables (server-side only — never prefixed `NEXT_PUBLIC_`):
 | --- | --- |
 | `FIREWORKS_API_KEY` | Fireworks inference API key for the explanation layer. Without it, the template fallback is used. |
 | `FIREWORKS_MODEL` | Open-weight model ID on Fireworks. Default `accounts/fireworks/models/deepseek-v4p1-flash-1214`. |
+| `EXPLAIN_TIMEOUT_MS` | Hard timeout for the model explanation call in ms. Default `10000`; on timeout the template is returned. |
+| `RISK_RATE_LIMIT` | Max `/api/risk` requests per client IP per minute. Default `30`. |
+| `NEXT_PUBLIC_SITE_URL` | Optional canonical site URL for metadata/OG images. Falls back to Vercel's URL env vars, then `http://localhost:3000`. |
 
 ### Regenerating the data
 
@@ -135,6 +155,7 @@ Environment variables (server-side only — never prefixed `NEXT_PUBLIC_`):
 node scripts/build-grid.mjs --water      # download OSM water tiles -> data/cache/
 node scripts/build-grid.mjs --buildings  # download OSM building tiles -> data/cache/
 node scripts/build-grid.mjs --compute    # rebuild data/water-grid.json from cached tiles
+node scripts/build-water-polygons.mjs    # rebuild data/water-polygons.json (on-water detection)
 node scripts/geocode-unplaced.mjs        # try to place unplaced hotspots (1 Nominatim req/s)
 npm run sync:worker                      # copy the MapLibre worker into public/ (after upgrading maplibre-gl)
 ```
@@ -148,16 +169,22 @@ public mirrors. `data/water-grid.json` is committed so deploys don't need Overpa
 config/weights.json        weights, thresholds, bands (public)
 data/hotspots.json         curated hotspots + unplaced list + sources
 data/water-grid.json       precomputed ~1 km grid (water distance, buildings within 300 m)
+data/water-polygons.json   closed OSM water polygons for on-water pin detection
 data/cache/                Overpass tile cache (gitignored)
 scripts/build-grid.mjs     tile download + local grid computation
+scripts/build-water-polygons.mjs
 scripts/geocode-unplaced.mjs
 src/lib/scoring.ts         deterministic score (pure functions)
 src/lib/evaluate.ts        elevation + forecast + grid lookup -> score, rain line
-src/lib/explain.ts         Fireworks explanation layer + template fallback
+src/lib/explain.ts         Fireworks explanation layer + hard timeout + template fallback
+src/lib/cache.ts           explanation cache + rate limiter
+src/lib/water.ts           on-water detection (point-in-polygon)
+src/lib/params.ts          lat/lng query validation
 src/lib/hotspots.ts        hotspot matching
 src/lib/grid.ts            grid lookup
 src/app/page.tsx           map + search + pin -> result
-src/app/r/[coords]/page.tsx  shareable report card
+src/app/r/[coords]/page.tsx  shareable report card + per-card metadata
+src/app/r/[coords]/opengraph-image.tsx  generated OG image (score + band)
 src/app/api/geocode/route.ts Nominatim proxy (server-side, cached)
-src/app/api/risk/route.ts  score + explanation + rain JSON
+src/app/api/risk/route.ts  score + cached explanation + rain JSON, rate-limited
 ```

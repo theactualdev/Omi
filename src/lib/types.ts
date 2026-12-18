@@ -52,6 +52,8 @@ export interface RainContext {
 export interface RiskResponse {
   risk: RiskResult;
   explanation: Explanation;
+  /** True when the explanation came from the per-location cache (no model call). */
+  explanationCached?: boolean;
   rain: RainContext | null;
   place?: string;
 }
