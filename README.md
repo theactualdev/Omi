@@ -136,6 +136,7 @@ node scripts/build-grid.mjs --water      # download OSM water tiles -> data/cach
 node scripts/build-grid.mjs --buildings  # download OSM building tiles -> data/cache/
 node scripts/build-grid.mjs --compute    # rebuild data/water-grid.json from cached tiles
 node scripts/geocode-unplaced.mjs        # try to place unplaced hotspots (1 Nominatim req/s)
+npm run sync:worker                      # copy the MapLibre worker into public/ (after upgrading maplibre-gl)
 ```
 
 The Overpass downloads are resumable (each tile is cached to `data/cache/`) and retry across

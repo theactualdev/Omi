@@ -1,11 +1,16 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Map as MlMap, Marker, NavigationControl } from "maplibre-gl";
+import { Map as MlMap, Marker, NavigationControl, setWorkerUrl } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { LAGOS_BBOX } from "@/lib/geo";
 
 const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
+
+// Serve the MapLibre worker as a plain static file from /public. Letting the bundler
+// resolve it produces a dev URL that returns HTML, which makes the map render blank.
+// Keep public/maplibre-gl-worker.mjs in sync with node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs.
+setWorkerUrl("/maplibre-gl-worker.mjs");
 
 interface Props {
   lat: number | null;

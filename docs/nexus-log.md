@@ -134,4 +134,15 @@ an image into a text-only model can break the session (`/rewind` recovers it).
   worker URL returns HTML); (2) several labels are near-invisible on the dark background (factor names,
   "Report card" heading, typed search text); (3) the search dropdown stays open after picking a result.
 
+- Fri 18 18:26–18:34 — Fixed the three issues from the 14:35 capture: (1) blank map — copied
+  `maplibre-gl-worker.mjs` into `public/` (`scripts/sync-worker.mjs`, `npm run sync:worker`) and
+  called `setWorkerUrl("/maplibre-gl-worker.mjs")` so the worker loads as a static file in dev and
+  prod; (2) dark-mode labels — removed the `prefers-color-scheme: dark` override from
+  `globals.css` and set `color-scheme: light` (the UI is designed light-only); (3) search dropdown
+  re-opening after a pick — `justPickedRef` guard in `HomeClient`. Checked in real Chrome (OS dark
+  mode on): dev server and production build both show map tiles + worker request to
+  `/maplibre-gl-worker.mjs`, white background with dark labels, and after picking "Admiralty Way,
+  Chisco" the dropdown is closed and the card shows 79/100 Severe with the model explanation.
+  Vitest 21/21, `tsc` and `next build` clean.
+
 <!-- Fri 18 HH:MM — … -->

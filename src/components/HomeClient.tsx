@@ -30,6 +30,7 @@ export default function HomeClient() {
   const [copied, setCopied] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const searchAbortRef = useRef<AbortController | null>(null);
+  const justPickedRef = useRef(false);
 
   const loadRisk = useCallback(async (lat: number, lng: number, language: "en" | "pcm", placeName: string | null) => {
     abortRef.current?.abort();
@@ -63,6 +64,12 @@ export default function HomeClient() {
 
   // Debounced search as the user types.
   useEffect(() => {
+    // Don't re-open the dropdown when `query` was set by picking a suggestion.
+    if (justPickedRef.current) {
+      justPickedRef.current = false;
+      setSearching(false);
+      return;
+    }
     const q = query.trim();
     if (q.length < 3) {
       setSuggestions([]);
@@ -89,7 +96,11 @@ export default function HomeClient() {
   }, [query]);
 
   function choose(s: Suggestion) {
+    justPickedRef.current = true;
+    searchAbortRef.current?.abort();
     setQuery(s.displayName.split(",").slice(0, 2).join(","));
+    setSuggestions([]);
+    setSearching(false);
     setShowSuggestions(false);
     handlePin(s.lat, s.lng, s.displayName);
   }
@@ -151,12 +162,15 @@ export default function HomeClient() {
               id="search"
               type="text"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                justPickedRef.current = false;
+                setQuery(e.target.value);
+              }}
               onFocus={() => suggestions.length > 0 && setShowSuggestions(true)}
               onBlur={() => setTimeout(() => setShowSuggestions(false), 150)}
               placeholder="Search a Lagos address or area (e.g. Admiralty Way, Lekki)"
               autoComplete="off"
-              className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 text-[15px] shadow-sm outline-none placeholder:text-zinc-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+              className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 text-[15px] text-zinc-900 shadow-sm outline-none placeholder:text-zinc-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
             />
             {showSuggestions && (suggestions.length > 0 || searching) ? (
               <ul className="absolute left-0 right-0 top-full z-30 mt-1 max-h-72 overflow-auto rounded-xl border border-zinc-200 bg-white py-1 shadow-lg">
