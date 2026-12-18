@@ -150,9 +150,9 @@ describe("scoreRisk fixtures", () => {
     expect(full.partial).toBe(false);
     expect(partial.partial).toBe(true);
     expect(partial.missing_factors).toEqual(["density"]);
-    // Known weights are elevation .35 + water .30 + hotspot .20 = .85 (density .15 excluded):
-    // (88.2*.35 + 47.3*.30 + 0*.20) / .85 = 53.0 -> 53, not 45 as if density scored zero.
-    expect(partial.score).toBe(53);
+    // Known weights are elevation .60 + water .20 + hotspot .15 = .95 (density .05 excluded):
+    // (88.2*.60 + 47.3*.20 + 0*.15) / .95 = 65.7 -> 66, not 62 as if density scored zero.
+    expect(partial.score).toBe(66);
     expect(partial.notes.join(" ")).toMatch(/Partial data/);
   });
 

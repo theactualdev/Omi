@@ -1,10 +1,10 @@
 {
-  "_doc": "Weights and thresholds for the deterministic Omi risk score. The AI layer never changes these numbers; it only explains the result. Each factor is first mapped to 0-100 (higher = more risk), then the weighted sum is the final 0-100 score.",
+  "_doc": "Weights and thresholds for the deterministic Omi risk score. Calibrated 18 Dec 2026: elevation carries 60% because low ground is the dominant driver (Ajah/Sangotedo at 5-7 m were tying Ejigbo at 24-30 m); density was cut to 5% because OSM building coverage tracks how well an area is mapped, not only how built-up it is. The AI layer never changes these numbers; it only explains the result. Each factor is first mapped to 0-100 (higher = more risk), then the weighted sum is the final 0-100 score.",
   "weights": {
-    "elevation": 0.35,
-    "water": 0.3,
-    "density": 0.15,
-    "hotspot": 0.2
+    "elevation": 0.6,
+    "water": 0.2,
+    "hotspot": 0.15,
+    "density": 0.05
   },
   "elevation": {
     "low_m": 1,
@@ -27,9 +27,21 @@
     "_doc": "Inside the radius of a curated hotspot: 100 if reported flooded, 80 if named flood-prone, else 0. Nearest hotspot wins."
   },
   "bands": [
-    { "name": "Low", "max": 30 },
-    { "name": "Moderate", "max": 55 },
-    { "name": "High", "max": 75 },
-    { "name": "Severe", "max": 100 }
+    {
+      "name": "Low",
+      "max": 30
+    },
+    {
+      "name": "Moderate",
+      "max": 55
+    },
+    {
+      "name": "High",
+      "max": 75
+    },
+    {
+      "name": "Severe",
+      "max": 100
+    }
   ]
 }

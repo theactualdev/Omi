@@ -56,7 +56,7 @@
     ],
     "last_geocoded": "2026-12-18",
     "unplaced_count": 13,
-    "hotspot_count": 44
+    "hotspot_count": 45
   },
   "hotspots": [
     {
@@ -678,6 +678,21 @@
       ],
       "geocode": "good",
       "note": "Geocoded 18 Dec from query \"Addo Road, Lagos\" -> \"Addo Road, Langbasa, Ado, Eti Osa, Lagos, 101245, Nigeria\". Needs map check."
+    },
+    {
+      "name": "Ajah",
+      "lat": 6.46947,
+      "lng": 3.56239,
+      "radius_m": 1500,
+      "precision": "district",
+      "status": "prone",
+      "authority": "Lagos Commissioner for the Environment (Wahab)",
+      "sources": [
+        "S3",
+        "S5"
+      ],
+      "geocode": "good",
+      "note": "Named 'Ajah' in the Sept 2026 NiHSA alert warning (S3, S5). Added 18 Dec as a district hotspot; centre is the Nominatim point for Ajah, Eti Osa."
     }
   ],
   "unplaced": [

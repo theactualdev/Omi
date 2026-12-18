@@ -23,16 +23,22 @@ It is a **susceptibility screen**, not a flood forecast and not a survey of a pr
 
    | Factor | Weight | 0 → 100 rule | Source |
    | --- | --- | --- | --- |
-   | Elevation | 35% | 35 m → 0, 1 m or lower → 100 (linear) | Open-Meteo elevation API |
-   | Distance to nearest water | 30% | 2 km → 0, 0 m → 100, quadratic decay `(1 − d/2 km)²` so water 1 km away counts much less than water at the doorstep | Precomputed OSM grid (`data/water-grid.json`) |
-   | Built-up density | 15% | 0 → 0, 300+ mapped buildings within 300 m → 100 | Precomputed OSM grid |
-   | Known flood hotspot | 20% | inside radius: reported flooded = 100, named flood-prone = 80, else 0 | Curated `data/hotspots.json` |
+   | Elevation | 60% | 35 m → 0, 1 m or lower → 100 (linear) | Open-Meteo elevation API |
+   | Distance to nearest water | 20% | 2 km → 0, 0 m → 100, quadratic decay `(1 − d/2 km)²` so water 1 km away counts much less than water at the doorstep | Precomputed OSM grid (`data/water-grid.json`) |
+   | Known flood hotspot | 15% | inside radius: reported flooded = 100, named flood-prone = 80, else 0 | Curated `data/hotspots.json` |
+   | Built-up density | 5% | 0 → 0, 300+ mapped buildings within 300 m → 100 | Precomputed OSM grid |
 
    The final score (0–100) maps to **Low** (<30), **Moderate** (<55), **High** (<75), **Severe** (≤100).
-   All weights and thresholds live in [`config/weights.json`](config/weights.json) and are public.
-   The scoring code is [`src/lib/scoring.ts`](src/lib/scoring.ts) and is covered by Vitest fixtures
-   ([`src/lib/scoring.test.ts`](src/lib/scoring.test.ts)), including the requirement that Lekki
-   Phase 1 outranks Ikeja GRA.
+   Weights were calibrated on 18 Dec 2026: with elevation at 35% and density at 15%, low-lying
+   Ajah and Sangotedo (5–7 m) scored the same as Ejigbo (29 m) because OSM maps little water nearby
+   and building density partly reflects how well an area has been mapped, not only how built up it
+   is. Elevation now carries 60%, density 5%, and Ajah is a district hotspot. All weights and
+   thresholds live in [`config/weights.json`](config/weights.json) and are public.
+   The scoring code is [`src/lib/scoring.ts`](src/lib/scoring.ts); Vitest covers the arithmetic
+   ([`src/lib/scoring.test.ts`](src/lib/scoring.test.ts)) and the calibration list
+   ([`src/lib/calibration.test.ts`](src/lib/calibration.test.ts)): Ajah, Lekki Phase 1, Victoria
+   Island, Agungi, Ketu, Mile 12 and Makoko must be High or Severe; Ikeja GRA, Ogba, Egbeda, Ojodu
+   Berger and Maryland must be Low or Moderate; Ajah must outrank Ejigbo.
 3. **Explain it — AI layer.** Given the fixed factors and score, an open-weight model served by the
    Fireworks inference API writes a 3-sentence explanation and 3 preparedness actions, in English or
    Pidgin. **The model explains the score; it never sets it.** The prompt hands it the computed
@@ -63,7 +69,7 @@ It is a **susceptibility screen**, not a flood forecast and not a survey of a pr
   descriptive User-Agent, at most 1 request/second in the batch script.
 - **Open-Meteo** for elevation and the 7-day forecast (no key).
 - **Map tiles:** OpenFreeMap (OpenMapTiles / OpenStreetMap data), rendered with MapLibre GL.
-- **Hotspots:** [`data/hotspots.json`](data/hotspots.json) — 44 places in Lagos State named as
+- **Hotspots:** [`data/hotspots.json`](data/hotspots.json) — 45 places in Lagos State named as
   flood-prone or flooded by government officials or press reports, 2022–2026 (sources S1–S7 inside
   the file). **This is not an official LASEMA or NIHSA dataset** — neither agency publishes a
   place-level list that could be found. Most "authority" entries are statements by the Lagos
@@ -93,7 +99,7 @@ It is a **susceptibility screen**, not a flood forecast and not a survey of a pr
   north-east edges; none of the demo points) are marked density-unknown rather than 0. Rerun
   `node scripts/build-grid.mjs --buildings && node scripts/build-grid.mjs --compute` when Overpass
   is quiet, then rebuild.
-- **Hotspot list is curated and imperfect.** 44 of 57 named places are placed; 13 remain in
+- **Hotspot list is curated and imperfect.** 45 of 58 named places are placed; 13 remain in
   `unplaced` in `data/hotspots.json` (mostly no reliable map match). 5 entries were geocoded on
   18 Dec and still need a human map check. Some entries are district centre points (1.5 km radius)
   that are too coarse to flag a single street.
@@ -105,6 +111,13 @@ It is a **susceptibility screen**, not a flood forecast and not a survey of a pr
   so the copy says "around this area". December is dry season, so the demo's rain line is a dry-week
   sentence.
 - **Elevation is whole metres**, so two low-lying pins can tie on elevation.
+- **Score calibration is a judgement call, not a validated flood model.** The weights (elevation
+  60%, water 20%, hotspot 15%, density 5%) were set against a small calibration list of Lagos
+  places. Elevation dominates, so a high point near water or inside a hotspot can still score Low
+  or Moderate (e.g. Maryland 24 m → Moderate), and OSM's missing water features near some
+  low-lying areas are compensated for by elevation and the curated hotspot list rather than by
+  mapped water. Building density is deliberately down-weighted because OSM building coverage
+  tracks how well an area is mapped.
 - **On-water detection** covers closed mapped water polygons only (lagoon, creeks, ponds, lakes).
   Linear streams/drains and the open ocean coastline are not polygons, so a pin just offshore or
   on a bridge over the lagoon is not flagged as water.

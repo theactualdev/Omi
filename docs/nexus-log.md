@@ -187,4 +187,16 @@ an image into a text-only model can break the session (`/rewind` recovers it).
   the Pidgin dry-week rain line; OG images 200 for out-of-coverage and partial cards. Vitest 41/41,
   `tsc` and `next build` clean.
 
+- Fri 18 20:50–20:57 — Score recalibration. Weights changed to elevation 0.60, water 0.20,
+  hotspot 0.15, density 0.05 (density tracks OSM mapping coverage, so it was cut). Added "Ajah"
+  district hotspot (prone, 1500 m, 6.46947, 3.56239, sources S3/S5, Commissioner Wahab); hotspots
+  now 45. Added `src/lib/calibration.test.ts` using the committed grid + hotspots + Open-Meteo
+  elevations. Before → after: Ajah 45 Moderate → 73 High; Lekki Phase 1 80 → 84 Severe; Victoria
+  Island 78 → 82 Severe; Agungi 92 → 92 Severe; Ketu 83 → 75 Severe; Mile 12 68 → 61 High; Makoko
+  80 → 85 Severe; Ikeja GRA 25 → 13 Low; Ogba 24 → 12 Low; Egbeda 31 Moderate → 16 Low; Ojodu
+  Berger 26 → 13 Low; Maryland 34 → 31 Moderate; Ejigbo 30 → 22 Low; Isolo 69 → 69 High; Surulere
+  57 → 67 High. All calibration assertions pass without further tuning. Verified Ajah 73 High,
+  Ejigbo 22 Low, Ikeja GRA 13 Low, Lekki Phase 1 84 Severe, Makoko 85 Severe on the production
+  build. Vitest 57/57, `tsc` and `next build` clean.
+
 <!-- Fri 18 HH:MM — … -->
