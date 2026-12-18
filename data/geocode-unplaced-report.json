@@ -1,0 +1,537 @@
+{
+  "generated": "2026-12-18T10:02:52.144Z",
+  "dry": false,
+  "report": [
+    {
+      "name": "Oke-Ira Nla (Ajah)",
+      "placed": true,
+      "verdict": {
+        "ok": true,
+        "confidence": "good",
+        "matched": [
+          "oke",
+          "ira",
+          "nla"
+        ]
+      },
+      "query": "Oke Ira Nla, Lagos",
+      "hit": {
+        "name": "Oke-Ira Nla (Ajah)",
+        "lat": 6.4906331,
+        "lng": 3.5790296,
+        "radius_m": 700,
+        "precision": "community",
+        "status": "prone",
+        "authority": "Wahab",
+        "sources": [
+          "S3",
+          "S5"
+        ],
+        "geocode": "good",
+        "note": "Geocoded 18 Dec from query \"Oke Ira Nla, Lagos\" -> \"Oke Ira Nla (Ajah), Fourth Mainland Bridge, Ìkòròdú, Eti Osa, Lagos, 101245, Nigeria\". Needs map check."
+      },
+      "tried": [
+        {
+          "q": "Oke Ira Nla, Ajah, Lagos",
+          "hits": []
+        },
+        {
+          "q": "Oke Ira Nla, Lagos",
+          "hits": [
+            {
+              "name": "Oke Ira Nla (Ajah), Fourth Mainland Bridge, Ìkòròdú, Eti Osa, Lagos, 101245, Nigeria",
+              "lat": 6.4906331,
+              "lon": 3.5790296,
+              "type": "ferry_terminal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Isheri North",
+      "placed": false,
+      "why": "no plausible match in alternative lookups",
+      "tried": [
+        {
+          "q": "Isheri North, Lagos",
+          "hits": []
+        },
+        {
+          "q": "Isheri North Estate, Lagos",
+          "hits": []
+        },
+        {
+          "q": "Isheri North, Ogun",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "name": "Itowolo",
+      "placed": false,
+      "why": "no plausible match in alternative lookups",
+      "tried": [
+        {
+          "q": "Itowolo, Ikorodu, Lagos",
+          "hits": []
+        },
+        {
+          "q": "Itowolo, Lagos",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "name": "Ilaje Waterfront Jetty",
+      "placed": true,
+      "verdict": {
+        "ok": true,
+        "confidence": "good",
+        "matched": [
+          "ilaje"
+        ]
+      },
+      "query": "Ilaje Waterfront Jetty, Lagos",
+      "hit": {
+        "name": "Ilaje Waterfront Jetty",
+        "lat": 6.5283141,
+        "lng": 3.4000365,
+        "radius_m": 700,
+        "precision": "community",
+        "status": "prone",
+        "authority": "Wahab",
+        "sources": [
+          "S3",
+          "S5"
+        ],
+        "geocode": "good",
+        "note": "Geocoded 18 Dec from query \"Ilaje Waterfront Jetty, Lagos\" -> \"Ilaje Waterfront Jetty Terminal Bariga, Ilaje Road, Akoka, Bariga, Shomolu, Lagos, 101233, Nigeria\". Needs map check."
+      },
+      "tried": [
+        {
+          "q": "Ilaje Waterfront Jetty, Lagos",
+          "hits": [
+            {
+              "name": "Ilaje Waterfront Jetty Terminal Bariga, Ilaje Road, Akoka, Bariga, Shomolu, Lagos, 101233, Nigeria",
+              "lat": 6.5283141,
+              "lon": 3.4000365,
+              "type": "ferry_terminal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Jetty Terminal B",
+      "placed": false,
+      "why": "no plausible match in alternative lookups",
+      "tried": [
+        {
+          "q": "Jetty Terminal B, Lagos",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "name": "Isheri Olowora",
+      "placed": true,
+      "verdict": {
+        "ok": true,
+        "confidence": "medium",
+        "matched": [
+          "olowora"
+        ]
+      },
+      "query": "Olowora, Lagos",
+      "hit": {
+        "name": "Isheri Olowora",
+        "lat": 6.6334939,
+        "lng": 3.3758814,
+        "radius_m": 700,
+        "precision": "community",
+        "status": "prone",
+        "authority": "Bello 2022",
+        "sources": [
+          "S1",
+          "S4"
+        ],
+        "geocode": "medium",
+        "note": "Geocoded 18 Dec from query \"Olowora, Lagos\" -> \"Old Olowora Road, Olowoira, Mile 12, Kosofe, Lagos, 100248, Nigeria\". Needs map check."
+      },
+      "tried": [
+        {
+          "q": "Isheri Olowora, Lagos",
+          "hits": []
+        },
+        {
+          "q": "Olowora, Lagos",
+          "hits": [
+            {
+              "name": "Old Olowora Road, Olowoira, Mile 12, Kosofe, Lagos, 100248, Nigeria",
+              "lat": 6.6334939,
+              "lon": 3.3758814,
+              "type": "tertiary"
+            },
+            {
+              "name": "Old Olowora Road, Olowoira, Mile 12, Kosofe, Lagos, 100248, Nigeria",
+              "lat": 6.6362748,
+              "lon": 3.3817765,
+              "type": "residential"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Maidan",
+      "placed": false,
+      "why": "no plausible match in alternative lookups",
+      "tried": [
+        {
+          "q": "Maidan, Lagos",
+          "hits": []
+        },
+        {
+          "q": "Maidan, Ikorodu, Lagos",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "name": "Owode Elede",
+      "placed": false,
+      "why": "no plausible match in alternative lookups",
+      "tried": [
+        {
+          "q": "Owode Elede, Lagos",
+          "hits": []
+        },
+        {
+          "q": "Owode-Elede, Ikorodu, Lagos",
+          "hits": []
+        },
+        {
+          "q": "Owode Elede, Ogun",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "name": "Odo Ogun",
+      "placed": true,
+      "verdict": {
+        "ok": true,
+        "confidence": "good",
+        "matched": [
+          "odo",
+          "ogun"
+        ]
+      },
+      "query": "Odo Ogun, Lagos",
+      "hit": {
+        "name": "Odo Ogun",
+        "lat": 6.4996477,
+        "lng": 3.1029386,
+        "radius_m": 700,
+        "precision": "community",
+        "status": "prone",
+        "authority": "Bello 2022",
+        "sources": [
+          "S1",
+          "S4"
+        ],
+        "geocode": "good",
+        "note": "Geocoded 18 Dec from query \"Odo Ogun, Lagos\" -> \"Lagos-Badagry Expressway, Agbara, Ado Odo/Ota, Ogun, Nigeria\". Needs map check."
+      },
+      "tried": [
+        {
+          "q": "Odo Ogun, Lagos",
+          "hits": [
+            {
+              "name": "Lagos-Badagry Expressway, Agbara, Ado Odo/Ota, Ogun, Nigeria",
+              "lat": 6.4996477,
+              "lon": 3.1029386,
+              "type": "trunk"
+            },
+            {
+              "name": "oto owu odo (ogun), Isuti Road, Akesan, Igando, Alimosho, Lagos, Nigeria",
+              "lat": 6.552369,
+              "lon": 3.198343,
+              "type": "ferry_terminal"
+            },
+            {
+              "name": "Lagos-Badagry Expressway, Isalu, Ajara, Badagry, Lagos, 103101, Nigeria",
+              "lat": 6.4711291,
+              "lon": 2.9905435,
+              "type": "trunk"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Araromi Otun Orisha",
+      "placed": false,
+      "why": "no plausible match in alternative lookups",
+      "tried": [
+        {
+          "q": "Araromi Otun Orisha, Lagos",
+          "hits": []
+        },
+        {
+          "q": "Araromi, Ikorodu, Lagos",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "name": "Alagbole",
+      "placed": false,
+      "why": "no plausible match in alternative lookups",
+      "tried": [
+        {
+          "q": "Alagbole, Lagos",
+          "hits": []
+        },
+        {
+          "q": "Alagbole, Ogun",
+          "hits": []
+        },
+        {
+          "q": "Alagbole, Ogun State",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "name": "Mehabond Estate",
+      "placed": false,
+      "why": "no plausible match in alternative lookups",
+      "tried": [
+        {
+          "q": "Mehabond Estate, Lagos",
+          "hits": []
+        },
+        {
+          "q": "Mehabond, Lagos",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "name": "Gbetu",
+      "placed": true,
+      "verdict": {
+        "ok": true,
+        "confidence": "good",
+        "matched": [
+          "gbetu"
+        ]
+      },
+      "query": "Gbetu, Lagos",
+      "hit": {
+        "name": "Gbetu",
+        "lat": 6.4511665,
+        "lng": 3.7197687,
+        "radius_m": 700,
+        "precision": "community",
+        "status": "prone",
+        "authority": "press",
+        "sources": [
+          "S3"
+        ],
+        "geocode": "good",
+        "note": "Geocoded 18 Dec from query \"Gbetu, Lagos\" -> \"Gbetu Iwerekun Road, Lakowe, Iwerekun, Ibeju Lekki, Lagos, Nigeria\". Needs map check."
+      },
+      "tried": [
+        {
+          "q": "Gbetu, Lagos",
+          "hits": [
+            {
+              "name": "Gbetu Iwerekun Road, Lakowe, Iwerekun, Ibeju Lekki, Lagos, Nigeria",
+              "lat": 6.4511665,
+              "lon": 3.7197687,
+              "type": "tertiary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Aguda (Surulere)",
+      "placed": true,
+      "verdict": {
+        "ok": true,
+        "confidence": "good",
+        "matched": [
+          "aguda"
+        ]
+      },
+      "query": "Aguda, Lagos",
+      "hit": {
+        "name": "Aguda (Surulere)",
+        "lat": 6.634641,
+        "lng": 3.3540057,
+        "radius_m": 700,
+        "precision": "community",
+        "status": "prone",
+        "authority": "press",
+        "sources": [
+          "S7"
+        ],
+        "geocode": "good",
+        "note": "Geocoded 18 Dec from query \"Aguda, Lagos\" -> \"Aguda, Ikeja, Lagos, 100248, Nigeria\". Needs map check."
+      },
+      "tried": [
+        {
+          "q": "Aguda, Surulere, Lagos",
+          "hits": []
+        },
+        {
+          "q": "Aguda, Lagos",
+          "hits": [
+            {
+              "name": "Aguda, Ikeja, Lagos, 100248, Nigeria",
+              "lat": 6.634641,
+              "lon": 3.3540057,
+              "type": "suburb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Addo Road (Ajah)",
+      "placed": true,
+      "verdict": {
+        "ok": true,
+        "confidence": "good",
+        "matched": [
+          "addo"
+        ]
+      },
+      "query": "Addo Road, Lagos",
+      "hit": {
+        "name": "Addo Road (Ajah)",
+        "lat": 6.4836332,
+        "lng": 3.5737097,
+        "radius_m": 400,
+        "precision": "road",
+        "status": "prone",
+        "authority": "press",
+        "sources": [
+          "S7"
+        ],
+        "geocode": "good",
+        "note": "Geocoded 18 Dec from query \"Addo Road, Lagos\" -> \"Addo Road, Langbasa, Ado, Eti Osa, Lagos, 101245, Nigeria\". Needs map check."
+      },
+      "tried": [
+        {
+          "q": "Addo Road, Ajah, Lagos",
+          "hits": []
+        },
+        {
+          "q": "Addo Road, Lagos",
+          "hits": [
+            {
+              "name": "Addo Road, Langbasa, Ado, Eti Osa, Lagos, 101245, Nigeria",
+              "lat": 6.4836332,
+              "lon": 3.5737097,
+              "type": "primary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Jakande (Lekki)",
+      "placed": true,
+      "verdict": {
+        "ok": true,
+        "confidence": "good",
+        "matched": [
+          "jakande"
+        ]
+      },
+      "query": "Jakande, Lekki, Lagos",
+      "hit": {
+        "name": "Jakande (Lekki)",
+        "lat": 6.4316805,
+        "lng": 3.452764,
+        "radius_m": 700,
+        "precision": "community",
+        "status": "prone",
+        "authority": "press",
+        "sources": [
+          "S7"
+        ],
+        "geocode": "good",
+        "note": "Geocoded 18 Dec from query \"Jakande, Lekki, Lagos\" -> \"Jakande Crescent, Maroko, Lekki Phase I, Eti Osa, Lagos, 106104, Nigeria\". Needs map check."
+      },
+      "tried": [
+        {
+          "q": "Jakande, Lekki, Lagos",
+          "hits": [
+            {
+              "name": "Jakande Crescent, Maroko, Lekki Phase I, Eti Osa, Lagos, 106104, Nigeria",
+              "lat": 6.4316805,
+              "lon": 3.452764,
+              "type": "residential"
+            },
+            {
+              "name": "Lagos Coastal Highway, Twin Lakes Estate, Igbo-Efon, Lekki Peninsula II, Eti Osa, Lagos, Nigeria",
+              "lat": 6.4250788,
+              "lon": 3.5580965,
+              "type": "trunk"
+            },
+            {
+              "name": "Lagos Coastal Highway, Igbo-Efon, Lekki Peninsula II, Eti Osa, Lagos, Nigeria",
+              "lat": 6.4275853,
+              "lon": 3.5234121,
+              "type": "trunk"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Oke Arin (Lagos Island)",
+      "placed": false,
+      "why": "no plausible match in alternative lookups",
+      "tried": [
+        {
+          "q": "Oke Arin, Lagos Island",
+          "hits": []
+        },
+        {
+          "q": "Oke Arin Market, Lagos",
+          "hits": []
+        },
+        {
+          "q": "Oke Arin, Lagos",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "name": "Apongbon",
+      "placed": false,
+      "why": "no plausible match in alternative lookups",
+      "tried": [
+        {
+          "q": "Apongbon, Lagos Island",
+          "hits": []
+        },
+        {
+          "q": "Apongbon Street, Lagos",
+          "hits": []
+        },
+        {
+          "q": "Apongbon, Lagos",
+          "hits": []
+        }
+      ]
+    }
+  ]
+}

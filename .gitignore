@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local Overpass tile cache (large, regenerable with scripts/build-grid.mjs)
+/data/cache/
+
+# keep the example env file
+!.env.example

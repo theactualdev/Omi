@@ -1,0 +1,799 @@
+{
+  "_meta": {
+    "status": "DRAFT — coordinates not yet checked by a person. 18 Dec: 5 more placed via Nominatim (needs map check), 3 candidate matches rejected by hand and returned to unplaced. Review before the scoring engine uses it.",
+    "compiled": "2026-12-17",
+    "what_this_is": "Places in Lagos State that government officials or press reports have named as flood-prone or flooded, 2022–2026. It is not an official LASEMA or NIHSA dataset: neither agency publishes a place-level list that could be found. Most 'authority' entries are statements by the Lagos Commissioner for the Environment as reported by news outlets.",
+    "fields": {
+      "status": "prone = named as at risk or told to relocate; flooded = reported as having flooded",
+      "authority": "who named the place. 'press' means the article's own reporting with no official quoted.",
+      "precision": "community | road | district. District entries are centre points of large areas and are too coarse to flag a single street.",
+      "radius_m": "curator's judgement, not from any source: community 700, road 400, district 1500.",
+      "geocode": "good = Nominatim matched the named place; medium = matched a landmark inside it (see note); low = doubtful, check by hand."
+    },
+    "coordinates_from": "Nominatim (© OpenStreetMap contributors, ODbL), one lookup per place on 2026-12-17.",
+    "sources": {
+      "S1": {
+        "url": "https://www.legit.ng/nigeria/1499513-flood-lagos-sends-important-message-residents-ketu-mile12-others",
+        "date": "2022-10-25",
+        "note": "Commissioner Tunji Bello's list"
+      },
+      "S2": {
+        "url": "https://www.legit.ng/nigeria/1667889-just-floods-wreak-havoc-lagos-lists-areas-people-immediately-evacuate",
+        "date": "2025-08-05",
+        "note": "Commissioner Tokunbo Wahab's relocation call, plus press reports"
+      },
+      "S3": {
+        "url": "https://www.premiumtimesng.com/news/top-news/911396-lagos-govt-urges-residents-of-flood-prone-communities-to-move-to-safer-ground.html",
+        "date": "2026-09-21",
+        "note": "Wahab's warning after a NiHSA alert"
+      },
+      "S4": {
+        "url": "https://www.africahousingnews.com/lagos-govt-lists-areas-of-imminent-flooding-cautions-residents-to-relocate",
+        "date": "2022-10-06",
+        "note": "Same Bello list as S1"
+      },
+      "S5": {
+        "url": "https://www.thisdaylive.com/2026-09-22/lagos-orders-immediate-evacuation-of-flood-prone-communities-as-nihsa-issues-fresh-flood-alert-for-lagos-14-other-states/",
+        "date": "2026-09-22",
+        "note": "Same Wahab warning as S3"
+      },
+      "S6": {
+        "url": "https://allafrica.com/stories/202607010113.html",
+        "date": "2026-07-01",
+        "note": "Vanguard report of the 30 June–1 July 2026 floods; includes a ministry statement and Wahab's inspections"
+      },
+      "S7": {
+        "url": "https://www.pulse.ng/story/worst-areas-lagos-flood-2026-list-2026042711193865618",
+        "date": "2026-04-27",
+        "note": "Journalist's guide; no official named for individual places"
+      }
+    },
+    "known_problems": [
+      "Two different places are called Ajegunle. The one officials named (with Itowolo, Majidun, Ogolonto) is on Ikorodu Road by the Ogun River in Kosofe. Ajegunle in Ajeromi-Ifelodun, near Apapa, is NOT in any source read. Decided 18 Dec: the demo address 'Ajegunle' is the Apapa-side one, so it gets no hotspot flag from this file unless a source naming it is found.",
+      "The ministry's July 2026 statement named 'Ikeja' as temporarily flooded. A district-wide Ikeja entry would flag Ikeja GRA and work against the 'Lekki Phase 1 outranks Ikeja GRA' fixture, so only Allen Avenue (named by Pulse) is included. Decide deliberately whether that is the right call.",
+      "The 2022 list (S1, S4) is four years old and from a previous commissioner.",
+      "Three sources could not be read (Guardian, TheCable, Tribune returned 403) and one PDF flood guide could not be decoded."
+    ],
+    "last_geocoded": "2026-12-18",
+    "unplaced_count": 13,
+    "hotspot_count": 44
+  },
+  "hotspots": [
+    {
+      "name": "Kirikiri",
+      "lat": 6.4425757,
+      "lng": 3.3113695,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "prone",
+      "authority": "Lagos Commissioner for the Environment (Wahab)",
+      "sources": [
+        "S3",
+        "S5"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Kara (Isheri, Ogun River bridge)",
+      "lat": 6.6478906,
+      "lng": 3.3845221,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "prone",
+      "authority": "Lagos Commissioner for the Environment (Wahab 2026; Bello 2022)",
+      "sources": [
+        "S3",
+        "S5",
+        "S1"
+      ],
+      "geocode": "medium",
+      "note": "Matched Kara Market on the Lagos–Ibadan Expressway."
+    },
+    {
+      "name": "Ajegunle (Ikorodu Road, Kosofe)",
+      "lat": 6.6046434,
+      "lng": 3.4302311,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "prone",
+      "authority": "Lagos Commissioner for the Environment (Wahab 2026; Bello 2022)",
+      "sources": [
+        "S3",
+        "S5",
+        "S1"
+      ],
+      "geocode": "medium",
+      "note": "Matched a mosque named for the community. Not Ajegunle in Ajeromi-Ifelodun."
+    },
+    {
+      "name": "Majidun",
+      "lat": 6.6150503,
+      "lng": 3.467433,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "prone",
+      "authority": "Lagos Commissioner for the Environment (Wahab)",
+      "sources": [
+        "S2",
+        "S3",
+        "S5"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Ogolonto",
+      "lat": 6.6196284,
+      "lng": 3.474762,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "prone",
+      "authority": "Lagos Commissioner for the Environment (Wahab)",
+      "sources": [
+        "S3",
+        "S5"
+      ],
+      "geocode": "medium",
+      "note": "Matched Ogolonto bus stop."
+    },
+    {
+      "name": "Agboyi",
+      "lat": 6.5779839,
+      "lng": 3.405797,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "prone",
+      "authority": "Lagos Commissioner for the Environment (Wahab 2026; Bello 2022)",
+      "sources": [
+        "S3",
+        "S5",
+        "S1"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Isheri Olofin (downstream settlements)",
+      "lat": 6.5768541,
+      "lng": 3.280571,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "prone",
+      "authority": "Lagos Commissioner for the Environment (Wahab)",
+      "sources": [
+        "S3",
+        "S5"
+      ],
+      "geocode": "low",
+      "note": "Matched a health centre. The statement says settlements downstream of Isheri Olofin, which this point may not cover."
+    },
+    {
+      "name": "Ajiran",
+      "lat": 6.4423035,
+      "lng": 3.5160118,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "flooded",
+      "authority": "Lagos Commissioner for the Environment (Wahab)",
+      "sources": [
+        "S3",
+        "S6"
+      ],
+      "geocode": "medium",
+      "note": "Matched Agungi–Ajiran Road."
+    },
+    {
+      "name": "Agungi",
+      "lat": 6.4470015,
+      "lng": 3.5181123,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "flooded",
+      "authority": "Lagos Commissioner for the Environment (Wahab)",
+      "sources": [
+        "S3",
+        "S6"
+      ],
+      "geocode": "good",
+      "note": "S3 reports improvement after drainage works."
+    },
+    {
+      "name": "Ikota",
+      "lat": 6.452084,
+      "lng": 3.5683019,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "prone",
+      "authority": "Lagos Commissioner for the Environment (Wahab)",
+      "sources": [
+        "S6"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Iwaya (Yaba)",
+      "lat": 6.5050892,
+      "lng": 3.3904485,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "flooded",
+      "authority": "Lagos Commissioner for the Environment (Wahab)",
+      "sources": [
+        "S6"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Ogombo",
+      "lat": 6.4503484,
+      "lng": 3.6137358,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "flooded",
+      "authority": "press (governor's July 2026 visit)",
+      "sources": [
+        "S3"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Monastery Road, Sangotedo",
+      "lat": 6.4474417,
+      "lng": 3.6433899,
+      "radius_m": 400,
+      "precision": "road",
+      "status": "flooded",
+      "authority": "press (governor's July 2026 visit)",
+      "sources": [
+        "S3"
+      ],
+      "geocode": "medium",
+      "note": "Matched the monastery, not the road line."
+    },
+    {
+      "name": "Iwerekun",
+      "lat": 6.4300863,
+      "lng": 3.7288113,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "flooded",
+      "authority": "press (governor's July 2026 visit)",
+      "sources": [
+        "S3"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Ketu",
+      "lat": 6.5928001,
+      "lng": 3.3917483,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "prone",
+      "authority": "Lagos Commissioner for the Environment (Bello, 2022)",
+      "sources": [
+        "S1",
+        "S4"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Alapere",
+      "lat": 6.5882429,
+      "lng": 3.3977205,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "prone",
+      "authority": "Lagos Commissioner for the Environment (Bello, 2022)",
+      "sources": [
+        "S1",
+        "S4"
+      ],
+      "geocode": "medium",
+      "note": "Matched Alapere Street."
+    },
+    {
+      "name": "Agric (Ikorodu)",
+      "lat": 6.6254126,
+      "lng": 3.4839309,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "prone",
+      "authority": "Lagos Commissioner for the Environment (Bello, 2022)",
+      "sources": [
+        "S1",
+        "S4"
+      ],
+      "geocode": "medium",
+      "note": "Matched Agric bus stop."
+    },
+    {
+      "name": "Owode Onirin",
+      "lat": 6.6085499,
+      "lng": 3.4148861,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "prone",
+      "authority": "Lagos Commissioner for the Environment (Bello, 2022)",
+      "sources": [
+        "S1",
+        "S4",
+        "S7"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Agiliti",
+      "lat": 6.6173622,
+      "lng": 3.3975281,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "prone",
+      "authority": "Lagos Commissioner for the Environment (Bello, 2022)",
+      "sources": [
+        "S1",
+        "S4",
+        "S7"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Mile 12",
+      "lat": 6.6058853,
+      "lng": 3.3952638,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "prone",
+      "authority": "Lagos Commissioner for the Environment (Bello, 2022)",
+      "sources": [
+        "S1",
+        "S4",
+        "S7"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Mafoluku",
+      "lat": 6.5595994,
+      "lng": 3.331992,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "flooded",
+      "authority": "Lagos Ministry of Environment statement",
+      "sources": [
+        "S6"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Victoria Island",
+      "lat": 6.4300279,
+      "lng": 3.4259904,
+      "radius_m": 1500,
+      "precision": "district",
+      "status": "flooded",
+      "authority": "Lagos Ministry of Environment statement",
+      "sources": [
+        "S6",
+        "S7"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Lekki Phase 1",
+      "lat": 6.447,
+      "lng": 3.47,
+      "radius_m": 1500,
+      "precision": "district",
+      "status": "flooded",
+      "authority": "Lagos Ministry of Environment statement (named 'Lekki'); Pulse names Phase 1 and 2",
+      "sources": [
+        "S6",
+        "S7",
+        "S2"
+      ],
+      "geocode": "medium",
+      "note": "Officials said 'Lekki' and 'the Lekki corridor'. Placing the point in Phase 1 is the curator's choice. Moved 18 Dec from a school at 6.4336, 3.4491 to the middle of Phase 1 (about 6.447, 3.470) so the 1500 m radius covers Admiralty Way; radius unchanged."
+    },
+    {
+      "name": "Gbagada",
+      "lat": 6.558073,
+      "lng": 3.3836208,
+      "radius_m": 1500,
+      "precision": "district",
+      "status": "flooded",
+      "authority": "Lagos Ministry of Environment statement",
+      "sources": [
+        "S6"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Mushin",
+      "lat": 6.5247655,
+      "lng": 3.3516348,
+      "radius_m": 1500,
+      "precision": "district",
+      "status": "flooded",
+      "authority": "Lagos Ministry of Environment statement",
+      "sources": [
+        "S6",
+        "S2",
+        "S7"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Oshodi",
+      "lat": 6.5570254,
+      "lng": 3.3494422,
+      "radius_m": 1500,
+      "precision": "district",
+      "status": "flooded",
+      "authority": "press",
+      "sources": [
+        "S6"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Agege",
+      "lat": 6.6252516,
+      "lng": 3.3112096,
+      "radius_m": 1500,
+      "precision": "district",
+      "status": "flooded",
+      "authority": "press",
+      "sources": [
+        "S6"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Apapa",
+      "lat": 6.445187,
+      "lng": 3.3683732,
+      "radius_m": 1500,
+      "precision": "district",
+      "status": "prone",
+      "authority": "press",
+      "sources": [
+        "S7"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Oworonsoki",
+      "lat": 6.5502091,
+      "lng": 3.4021999,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "flooded",
+      "authority": "press",
+      "sources": [
+        "S6"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Isashi (Iba)",
+      "lat": 6.5,
+      "lng": 3.166667,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "flooded",
+      "authority": "press",
+      "sources": [
+        "S6"
+      ],
+      "geocode": "low",
+      "note": "Coordinates look rounded (a gazetteer point). Check by hand."
+    },
+    {
+      "name": "Okokomaiko",
+      "lat": 6.4748063,
+      "lng": 3.1905347,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "flooded",
+      "authority": "press",
+      "sources": [
+        "S6"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Ago Palace Way",
+      "lat": 6.5026018,
+      "lng": 3.3051672,
+      "radius_m": 400,
+      "precision": "road",
+      "status": "flooded",
+      "authority": "press",
+      "sources": [
+        "S6"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Oyingbo",
+      "lat": 6.48343,
+      "lng": 3.3814602,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "flooded",
+      "authority": "press",
+      "sources": [
+        "S6"
+      ],
+      "geocode": "medium",
+      "note": "Matched Oyingbo station."
+    },
+    {
+      "name": "Itire",
+      "lat": 6.5081363,
+      "lng": 3.3300486,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "prone",
+      "authority": "press",
+      "sources": [
+        "S7"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Badia (Ijora)",
+      "lat": 6.4726354,
+      "lng": 3.3611624,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "prone",
+      "authority": "press",
+      "sources": [
+        "S7"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Ahmadu Bello Way, Victoria Island",
+      "lat": 6.4392225,
+      "lng": 3.4055894,
+      "radius_m": 400,
+      "precision": "road",
+      "status": "prone",
+      "authority": "press",
+      "sources": [
+        "S7"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Allen Avenue, Ikeja",
+      "lat": 6.6014325,
+      "lng": 3.3520642,
+      "radius_m": 400,
+      "precision": "road",
+      "status": "prone",
+      "authority": "press",
+      "sources": [
+        "S7"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Ayobo",
+      "lat": 6.6020338,
+      "lng": 3.2437944,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "prone",
+      "authority": "press",
+      "sources": [
+        "S7"
+      ],
+      "geocode": "good"
+    },
+    {
+      "name": "Ijede (Ikorodu)",
+      "lat": 6.5655788,
+      "lng": 3.5918641,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "flooded",
+      "authority": "press (cites a viral video)",
+      "sources": [
+        "S2"
+      ],
+      "geocode": "good",
+      "note": "Weakest evidence in the file."
+    },
+    {
+      "name": "Oke-Ira Nla (Ajah)",
+      "lat": 6.4906331,
+      "lng": 3.5790296,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "prone",
+      "authority": "Wahab",
+      "sources": [
+        "S3",
+        "S5"
+      ],
+      "geocode": "good",
+      "note": "Geocoded 18 Dec from query \"Oke Ira Nla, Lagos\" -> \"Oke Ira Nla (Ajah), Fourth Mainland Bridge, Ìkòròdú, Eti Osa, Lagos, 101245, Nigeria\". Needs map check."
+    },
+    {
+      "name": "Ilaje Waterfront Jetty",
+      "lat": 6.5283141,
+      "lng": 3.4000365,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "prone",
+      "authority": "Wahab",
+      "sources": [
+        "S3",
+        "S5"
+      ],
+      "geocode": "good",
+      "note": "Geocoded 18 Dec from query \"Ilaje Waterfront Jetty, Lagos\" -> \"Ilaje Waterfront Jetty Terminal Bariga, Ilaje Road, Akoka, Bariga, Shomolu, Lagos, 101233, Nigeria\". Needs map check."
+    },
+    {
+      "name": "Isheri Olowora",
+      "lat": 6.6334939,
+      "lng": 3.3758814,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "prone",
+      "authority": "Bello 2022",
+      "sources": [
+        "S1",
+        "S4"
+      ],
+      "geocode": "medium",
+      "note": "Geocoded 18 Dec from query \"Olowora, Lagos\" -> \"Old Olowora Road, Olowoira, Mile 12, Kosofe, Lagos, 100248, Nigeria\". Needs map check."
+    },
+    {
+      "name": "Gbetu",
+      "lat": 6.4511665,
+      "lng": 3.7197687,
+      "radius_m": 700,
+      "precision": "community",
+      "status": "prone",
+      "authority": "press",
+      "sources": [
+        "S3"
+      ],
+      "geocode": "good",
+      "note": "Geocoded 18 Dec from query \"Gbetu, Lagos\" -> \"Gbetu Iwerekun Road, Lakowe, Iwerekun, Ibeju Lekki, Lagos, Nigeria\". Needs map check."
+    },
+    {
+      "name": "Addo Road (Ajah)",
+      "lat": 6.4836332,
+      "lng": 3.5737097,
+      "radius_m": 400,
+      "precision": "road",
+      "status": "prone",
+      "authority": "press",
+      "sources": [
+        "S7"
+      ],
+      "geocode": "good",
+      "note": "Geocoded 18 Dec from query \"Addo Road, Lagos\" -> \"Addo Road, Langbasa, Ado, Eti Osa, Lagos, 101245, Nigeria\". Needs map check."
+    }
+  ],
+  "unplaced": [
+    {
+      "name": "Isheri North",
+      "authority": "Wahab",
+      "sources": [
+        "S3",
+        "S5",
+        "S7"
+      ],
+      "why": "no plausible match in alternative lookups"
+    },
+    {
+      "name": "Itowolo",
+      "authority": "Wahab",
+      "sources": [
+        "S3",
+        "S5"
+      ],
+      "why": "no plausible match in alternative lookups"
+    },
+    {
+      "name": "Jetty Terminal B",
+      "authority": "Wahab",
+      "sources": [
+        "S3",
+        "S5"
+      ],
+      "why": "no plausible match in alternative lookups"
+    },
+    {
+      "name": "Maidan",
+      "authority": "Bello 2022",
+      "sources": [
+        "S1",
+        "S4"
+      ],
+      "why": "no plausible match in alternative lookups"
+    },
+    {
+      "name": "Owode Elede",
+      "authority": "Bello 2022",
+      "sources": [
+        "S1",
+        "S4",
+        "S7"
+      ],
+      "why": "no plausible match in alternative lookups"
+    },
+    {
+      "name": "Araromi Otun Orisha",
+      "authority": "Bello 2022",
+      "sources": [
+        "S1",
+        "S4"
+      ],
+      "why": "no plausible match in alternative lookups"
+    },
+    {
+      "name": "Alagbole",
+      "authority": "Bello 2022",
+      "sources": [
+        "S1",
+        "S4"
+      ],
+      "why": "no plausible match in alternative lookups"
+    },
+    {
+      "name": "Mehabond Estate",
+      "authority": "Wahab",
+      "sources": [
+        "S6"
+      ],
+      "why": "no plausible match in alternative lookups"
+    },
+    {
+      "name": "Oke Arin (Lagos Island)",
+      "authority": "press",
+      "sources": [
+        "S2"
+      ],
+      "why": "no plausible match in alternative lookups"
+    },
+    {
+      "name": "Apongbon",
+      "authority": "press",
+      "sources": [
+        "S2"
+      ],
+      "why": "no plausible match in alternative lookups"
+    },
+    {
+      "name": "Odo Ogun",
+      "authority": "Bello 2022",
+      "sources": [
+        "S1",
+        "S4"
+      ],
+      "why": "matched Agbara on the Lagos-Badagry Expressway in Ogun State, not the Ogun River area"
+    },
+    {
+      "name": "Aguda (Surulere)",
+      "authority": "press",
+      "sources": [
+        "S7"
+      ],
+      "why": "matched Aguda in Ikeja, not Surulere"
+    },
+    {
+      "name": "Jakande (Lekki)",
+      "authority": "press",
+      "sources": [
+        "S7"
+      ],
+      "why": "matched Jakande Crescent in Lekki Phase 1, which is the wrong place (same as the 17 Dec lookup)"
+    }
+  ]
+}

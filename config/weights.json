@@ -1,0 +1,35 @@
+{
+  "_doc": "Weights and thresholds for the deterministic Omi risk score. The AI layer never changes these numbers; it only explains the result. Each factor is first mapped to 0-100 (higher = more risk), then the weighted sum is the final 0-100 score.",
+  "weights": {
+    "elevation": 0.35,
+    "water": 0.3,
+    "density": 0.15,
+    "hotspot": 0.2
+  },
+  "elevation": {
+    "low_m": 1,
+    "high_m": 35,
+    "_doc": "Score 100 at or below low_m, 0 at or above high_m, linear in between (Open-Meteo elevation, whole metres)."
+  },
+  "water": {
+    "max_dist_m": 2000,
+    "curve": "quadratic",
+    "_doc": "Score 100 at 0 m from mapped water, 0 at max_dist_m or farther; quadratic decay (1 - d/max)^2 so a ditch 1 km away counts far less than water at the doorstep. Precomputed grid, capped at 2 km."
+  },
+  "density": {
+    "radius_m": 300,
+    "max_buildings": 300,
+    "_doc": "Score 100 at max_buildings or more mapped buildings within radius_m, linear from 0. OSM building coverage is uneven; a low count can mean unmapped."
+  },
+  "hotspot": {
+    "flooded_score": 100,
+    "prone_score": 80,
+    "_doc": "Inside the radius of a curated hotspot: 100 if reported flooded, 80 if named flood-prone, else 0. Nearest hotspot wins."
+  },
+  "bands": [
+    { "name": "Low", "max": 30 },
+    { "name": "Moderate", "max": 55 },
+    { "name": "High", "max": 75 },
+    { "name": "Severe", "max": 100 }
+  ]
+}

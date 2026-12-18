@@ -1,0 +1,129 @@
+# Nexus log
+
+One line per moment: `Day HH:MM — what Nexus did, which model served it, what happened.`
+Only write what actually happened. The video's "favorite feature" example comes from here.
+
+## Before Nexus was connected (disclosure)
+
+- Thu 17 Dec — Planning and research session in the Claude desktop app on an Anthropic model, **not**
+  through Nexus. No project code, no scaffolding, no dependencies. It produced: `OMI_BUILDATHON_PLAN.md`,
+  `docs/api-notes.md`, `docs/pitch.md`, `docs/video-outline.md`, this file, and a draft
+  `data/hotspots.json`. The rules say to "disclose material AI assistance", so list this in the README.
+
+## Setup, from Fireworks' docs (read 17 Dec — follow the access email if it differs)
+
+Run these in **Git Bash**, not PowerShell (the docs say PowerShell breaks the install script).
+The docs say `nexus claude` does not configure the Claude desktop app, so build sessions are the
+Claude Code CLI in a terminal.
+
+0. Claim the Nexus Pass: open the "Claim your Nexus Pass" link in the email "Your Fireworks Ultra-fast
+   Buildathon Nexus Pass is ready" (received Thu 17 Dec, 23:57 WAT) and sign in with the registered
+   email. It starts 7 free days of Nexus Pro. The email has no setup instructions of its own, so the
+   steps below come from Fireworks' docs.
+1. Install the Nexus CLI with the install command from
+   https://docs.fireworks.ai/nexus/harnesses/claude-code. Needs Node.js 22+.
+2. `nexus login` — sign in with the email used to register for the buildathon.
+3. `nexus auto --providers fireworks` — restricts routing to Fireworks-hosted open models (Open-only).
+4. `nexus claude` — points Claude Code at Nexus. It edits `~/.claude/settings.json`.
+5. `nexus claude status` — confirm provider and model.
+6. Start a new `claude` session in this folder and pick Nexus Auto in `/model`.
+   Needs Claude Code 2.1.242 or later (`claude update`).
+
+To go back to normal Claude Code afterwards: `nexus claude off`.
+
+Things the docs warn about: connectors from claude.ai may not be available in a Nexus session; pasting
+an image into a text-only model can break the session (`/rewind` recovers it).
+
+## First turn of every build session
+
+- [ ] Check the status line (it names the model that served the last turn) or run `nexus claude usage`.
+- [ ] Write the model name here before any code is written.
+
+## Log
+
+- Fri 18 10:40 — Nexus CLI v0.12.9 installed (from the Claude desktop session, not through Nexus).
+  The installer failed once on Windows with `mkdir: cannot change permissions of ~/.nexus` and once on
+  a GitHub timeout; rerunning it twice got it through.
+
+- Fri 18 10:45 — Signed in to Nexus, restricted routing to Fireworks-hosted models
+  (`nexus auto --providers fireworks`), connected Claude Code (`nexus claude`), and pinned the opus,
+  sonnet, haiku, fable and subagent slots to `auto` so no call falls back to an Anthropic model.
+- Fri 18 10:53 — First Nexus turn in the terminal build session. Status line: DeepSeek V4.1 Flash 1214
+  (ultrafast), 630 TPS, $0.0063. The model called itself "Claude Fable 5" because Claude Code's system
+  prompt says so; the session log records `deepseek-v4p1-flash-1214-ultrafast`. Rule from here on:
+  take the model name from the status line or the log, never from the model's own answer.
+
+- Fri 18 10:56 — Friday build session started in the terminal (Claude Code CLI via Nexus, `nexus claude
+  status`: Connection on, Provider Fireworks, Model auto). `nexus claude usage` shows the session
+  `bfb74233` served 100% by `deepseek-v4p1-flash-1214-ultrafast` (5 calls, 51.7K in / 985 out, $0.0088).
+  The model again answered "Claude Fable 5" when asked, as the log predicted; per the rule the name
+  above is taken from the usage log. Also noted: the session's claude.ai connectors are unavailable
+  here, as the Nexus docs warned.
+
+- Fri 18 10:59 — Scaffolded Next.js 16.5.3 (TypeScript, Tailwind 4, App Router) with `create-next-app` into
+  `scaffold-omi` then moved it into the project root, because npm rejects the capitalised folder name
+  `Omi` (and a leading underscore). Installed `maplibre-gl`, `vitest`, `vite`.
+- Fri 18 11:00–11:04 — Friday-morning tasks (moved from Thursday): geocode script for the 18 unplaced
+  hotspots, grid precompute script (`scripts/build-grid.mjs`), scoring engine + weights + Vitest
+  fixtures, API routes, map page and `/r/<lat>,<lng>` report card written. Overpass water tiles running
+  in the background (~45–60 s per tile, one HTTP 502 that retried cleanly).
+- Fri 18 11:03 — Geocoding the `unplaced` hotspots (Nominatim, 1 req/s, 36 requests): 8 matches came
+  back, 3 were rejected by hand as wrong places (Odo Ogun → Agbara in Ogun State; Aguda (Surulere) →
+  Aguda in Ikeja; Jakande (Lekki) → Jakande Crescent in Phase 1, the same wrong match as 17 Dec) and
+  returned to `unplaced`. 5 placed: Oke-Ira Nla, Ilaje Waterfront Jetty, Isheri Olowora (medium), Gbetu,
+  Addo Road. 44 hotspots placed, 13 unplaced. Report in `data/geocode-unplaced-report.json`; all 5
+  new points still need Olayinka's map check.
+
+- Fri 18 11:15 — Overpass water download for the grid: 8 tiles, 45–60 s each, several HTTP 502/504s
+  and one `fetch failed` that all recovered on retry; 4 tiles needed a second run. 62,193 water
+  vertices cached; preliminary grid computed in under a second (1,492 of 2,080 cells have mapped
+  water within 2 km). Building tiles (20 tiles, ~50k elements each) started 11:19 in the background.
+- Fri 18 11:16 — First `npm run build` (Next 16.5.3, Turbopack) passed after one fix: maplibre-gl v6
+  has no default export, so `MapView` uses named imports. Vitest: 16/16 passing, including
+  "Lekki Phase 1 outranks Ikeja GRA" and "Ajegunle (Apapa side) gets no hotspot flag".
+- Fri 18 11:18 — Smoke test on the production build (template explanation, no Fireworks key yet):
+  Admiralty Way Lekki 6.4478,3.4723 = 52 Moderate (elevation 5 m, water 625 m, density pending,
+  no hotspot — the pin is ~3 km from the "Lekki Phase 1" hotspot point, worth a look); Ikeja GRA =
+  20 Low (elevation 37 m; water 66.8 because OSM maps a ditch/stream ~1 km away); Ajegunle (Apapa
+  side) 6.45,3.333 = 60 High, hotspot null as intended (elevation 3 m, water 228 m). `/api/geocode`
+  returned 3 Admiralty Way segments; `/r/6.4478,3.4723` renders 200; a non-Lagos report link shows
+  the "not in Lagos" message.
+
+- Fri 18 11:42 — Capture (screenshot `captures/fri18-1142-nexus-terminal-only.png`, taken from the
+  desktop session). 46 minutes into the build session the status line reads DeepSeek V4.1 Flash 1214,
+  1.4k TPS, 93% cache, session cost $0.1261. The session log has 169 replies from
+  `deepseek-v4p1-flash-1214-ultrafast` and none from an Anthropic model. In that time: app scaffolded,
+  water tiles downloaded, 16/16 Vitest passing, production build smoke-tested. Candidate for the
+  "favorite feature" line: speed and cost of the open-model routing (whole first build pass for 13 cents).
+
+- Fri 18 11:20–12:25 — Overpass building download: 20 tiles; the server was at capacity for much of
+  the hour (HTTP 502/504, one mirror returning HTML, retried with backoff across two mirrors). 18 of
+  20 tiles cached in the end (1.30 M building centres; tile 20 arrived at 12:29 on the retry run).
+  Tiles 6 and 18 (indices 5, 17) still missing after 12 attempts; their 208 grid cells (10%) are
+  stored as density "unknown" (-1) rather than 0, and the UI notes it. None of the three demo
+  points is in a missing tile.
+- Fri 18 12:05 — Calibration change: with the linear water decay, Ikeja GRA scored 31 (Moderate)
+  because OSM maps a ditch/stream ~665 m away. Switched the water factor to quadratic decay
+  `(1 - d/2 km)^2` in `config/weights.json` + `src/lib/scoring.ts` (and README). Real-data results
+  now: Admiralty Way, Lekki 6.4478,3.4723 = 60 High; Ikeja GRA 6.5833,3.35 = 25 Low; Ajegunle (Apapa
+  side) 6.45,3.333 = 71 High with no hotspot; Lekki Phase 1 hotspot centre = 80 Severe; VI = 78
+  Severe; Allen Avenue = 46 Moderate; Ketu = 83 Severe. Vitest 17/17, `next build` clean.
+- Fri 18 12:28 — Note for Olayinka's map check: the Admiralty Way demo pin (6.4478, 3.4723) is
+  ~3 km from the "Lekki Phase 1" hotspot point (6.4336, 3.4491, radius 1500 m), so it does not get
+  the hotspot flag — its High score comes from elevation, water and density. The hotspot point
+  itself scores 80 Severe. Decide whether the district radius should cover Admiralty Way.
+
+- Fri 18 14:24 — Fireworks key added to `.env.local` by Olayinka; dev server restarted. Real AI
+  explanation tested on the three demo addresses in English and Pidgin (6 calls): all returned
+  `source: model` from `accounts/fireworks/models/deepseek-v4p1-flash-1214`, 3-sentence summaries
+  and 3 actions, with factor numbers matching the deterministic breakdown. Fallback confirmed with
+  a production server started with an invalid key: Fireworks returned 401, `/api/risk` returned
+  `source: template` and 3 actions. Added `src/lib/explain.test.ts` (mocked fetch: no key, 401,
+  unusable JSON, valid JSON); Vitest 21/21.
+- Fri 18 14:28 — Lekki Phase 1 hotspot moved from the school at 6.4336, 3.4491 to the middle of
+  Phase 1 at 6.447, 3.470 (radius unchanged at 1500 m, note updated). Admiralty Way demo pin
+  6.4478, 3.4723 is now 269 m from the hotspot point: score 60 High → 80 Severe. Ikeja GRA 25 Low
+  and Ajegunle (Apapa side) 71 High unchanged, both hotspot null. `nexus claude usage`: session
+  `bfb74233` still 100% `deepseek-v4p1-flash-1214-ultrafast` (139 calls, $0.2414).
+
+<!-- Fri 18 HH:MM — … -->
