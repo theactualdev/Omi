@@ -126,4 +126,12 @@ an image into a text-only model can break the session (`/rewind` recovers it).
   and Ajegunle (Apapa side) 71 High unchanged, both hotspot null. `nexus claude usage`: session
   `bfb74233` still 100% `deepseek-v4p1-flash-1214-ultrafast` (139 calls, $0.2414).
 
+- Fri 18 14:35 — Capture (`captures/fri18-1432-report-card-lekki.png`, taken from the desktop session):
+  first end-to-end run seen in a browser. "Admiralty Way, Lekki" → search result → 79/100 Severe, four
+  factor bars, hotspot flag, explanation and three actions written by
+  `accounts/fireworks/models/deepseek-v4p1-flash-1214`, rain line. Found while capturing, not yet fixed:
+  (1) the map is blank — MapLibre's worker script fails to load in dev ("Worker failed to load", the
+  worker URL returns HTML); (2) several labels are near-invisible on the dark background (factor names,
+  "Report card" heading, typed search text); (3) the search dropdown stays open after picking a result.
+
 <!-- Fri 18 HH:MM — … -->
