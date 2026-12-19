@@ -207,4 +207,12 @@ an image into a text-only model can break the session (`/rewind` recovers it).
   point goes 59 High → 74 High. At the corrected points: Ajiran 94 Severe (now flagged Ajiran, was
   Agungi), Isashi 73 High (was 58 High), Isheri Olofin 25 Low unchanged. No calibration place changed.
 
+- Sat 19 13:37 — Natural drainage factor built, calibrated and rejected. A fifth terrain-only factor
+  (local relief and relative height from Open-Meteo elevation, 17 samples per grid cell: point plus
+  rings at 300 m and 600 m) was implemented with weights elevation 0.45, drainage 0.15, water 0.20,
+  hotspot 0.15, density 0.05 and calibrated on 19 Dec. It lowered scores for known flood areas
+  (Mile 12 61→53, Ketu 75→70, Sangotedo 53→48) because measured relief was 3–6 m even on flat
+  coastal land and 14–15 m on river floodplains, so it was removed rather than tuned to fit. Reset
+  to the `pre-drainage` tag; tests 57/57; README limits note added.
+
 <!-- Fri 18 HH:MM — … -->

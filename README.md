@@ -120,6 +120,14 @@ It is a **susceptibility screen**, not a flood forecast and not a survey of a pr
   low-lying areas are compensated for by elevation and the curated hotspot list rather than by
   mapped water. Building density is deliberately down-weighted because OSM building coverage
   tracks how well an area is mapped.
+- **What we tried and rejected: natural drainage.** On 19 Dec 2026 we built and calibrated a
+  fifth factor, terrain drainage (local relief and relative height from Open-Meteo elevation,
+  17 samples per grid cell: the point plus rings at 300 m and 600 m), with weights elevation 45%,
+  drainage 15%, water 20%, hotspot 15%, density 5%. It was removed rather than tuned to fit: the
+  coarse whole-metre elevation data made measured relief 3–6 m even on flat coastal land and
+  14–15 m on river floodplains, so the factor lowered scores for known flood areas — Mile 12
+  61→53, Ketu 75→70, Sangotedo 53→48 — and Sangotedo and Mile 12 no longer reached High. The
+  weights are back to elevation 60%, water 20%, hotspot 15%, density 5%.
 - **On-water detection** covers closed mapped water polygons only (lagoon, creeks, ponds, lakes).
   Linear streams/drains and the open ocean coastline are not polygons, so a pin just offshore or
   on a bridge over the lagoon is not flagged as water.
