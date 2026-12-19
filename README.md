@@ -5,7 +5,7 @@ explanation of why, and what to do before rainy season. In English or Nigerian P
 
 Built for the Fireworks Ultra-fast Buildathon (Indie track, open-only models), December 2026.
 
-**Live URL:** https://omi-phi-ten.vercel.app/ · **Video:** _to be added_
+**Live URL:** https://omi-phi-ten.vercel.app/ · **Video:** https://www.loom.com/share/de47291ab86541a29b1f3ff51f49b84f
 
 ## The problem
 
