@@ -69,7 +69,7 @@ It is a **susceptibility screen**, not a flood forecast and not a survey of a pr
   descriptive User-Agent, at most 1 request/second in the batch script.
 - **Open-Meteo** for elevation and the 7-day forecast (no key).
 - **Map tiles:** OpenFreeMap (OpenMapTiles / OpenStreetMap data), rendered with MapLibre GL.
-- **Hotspots:** [`data/hotspots.json`](data/hotspots.json) — 45 places in Lagos State named as
+- **Hotspots:** [`data/hotspots.json`](data/hotspots.json) — 44 places in Lagos State named as
   flood-prone or flooded by government officials or press reports, 2022–2026 (sources S1–S7 inside
   the file). **This is not an official LASEMA or NIHSA dataset** — neither agency publishes a
   place-level list that could be found. Most "authority" entries are statements by the Lagos
@@ -99,9 +99,11 @@ It is a **susceptibility screen**, not a flood forecast and not a survey of a pr
   north-east edges; none of the demo points) are marked density-unknown rather than 0. Rerun
   `node scripts/build-grid.mjs --buildings && node scripts/build-grid.mjs --compute` when Overpass
   is quiet, then rebuild.
-- **Hotspot list is curated and imperfect.** 45 of 58 named places are placed; 13 remain in
+- **Hotspot list is curated and imperfect.** 44 of 58 named places are placed; 14 remain in
   `unplaced` in `data/hotspots.json` (mostly no reliable map match). 5 entries were geocoded on
-  18 Dec and still need a human map check. Some entries are district centre points (1.5 km radius)
+  18 Dec and still need a human map check. "Isheri Olofin (downstream settlements)" was moved to
+  `unplaced` on 19 Dec: the statement names settlements downstream of the town, not the town
+  itself, which sits on high ground and scores Low. Some entries are district centre points (1.5 km radius)
   that are too coarse to flag a single street.
 - **"Ajegunle" ambiguity.** Officials named Ajegunle on Ikorodu Road (Kosofe), which is in the
   hotspot list. The demo address "Ajegunle" is the different Ajegunle in Ajeromi-Ifelodun near
